@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мінна Безпека — Навчальний Портал</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0a;
+    --surface: #111512;
+    --surface2: #161a16;
+    --accent: #c8ff00;
+    --accent2: #ff4d00;
+    --accent3: #00c8ff;
+    --danger: #ff2222;
+    --text: #e8ede8;
+    --text-muted: #7a8c7a;
+    --border: #2a342a;
+    --warning: #ffaa00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,12,10,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .logo span { color: var(--danger); }
+
+  nav { display: flex; gap: 32px; }
+
+  nav a {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 20s linear infinite;
+  }
+
+  @keyframes gridPan {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  .danger-strip {
+    position: absolute;
+    top: 140px; right: -60px;
+    width: 320px; height: 32px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--accent2) 0px, var(--accent2) 20px,
+      #1a1a1a 20px, #1a1a1a 40px
+    );
+    transform: rotate(12deg);
+    opacity: 0.6;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.92;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title .line1 { color: var(--text); }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-title .line3 { color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,0.4); }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-top: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-desc strong { color: var(--danger); }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0c0a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover { background: #d4ff1a; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,255,0,0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s 1s forwards;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-item .label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .alert-banner {
+    background: var(--danger);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: pulse-bg 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-bg {
+    0%, 100% { background: #cc0000; }
+    50% { background: #ff2222; }
+  }
+
+  .alert-banner .icon { font-size: 22px; }
+
+  .alert-banner p {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .alert-banner strong { font-size: 14px; }
+
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  #catalog { background: var(--surface); }
+
+  .catalog-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 16px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn:hover { background: rgba(200,255,0,0.05); color: var(--text); }
+  .tab-btn.active { background: var(--accent); color: #0a0c0a; }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .mine-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mine-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(200,255,0,0.04));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .mine-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .mine-card:hover::before { opacity: 1; }
+  .mine-card.danger-high { border-left: 4px solid var(--danger); }
+  .mine-card.danger-mid { border-left: 4px solid var(--warning); }
+  .mine-card.danger-low { border-left: 4px solid var(--accent3); }
+
+  .card-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .danger-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+  }
+
+  .badge-high { background: rgba(255,34,34,0.15); color: var(--danger); border: 1px solid var(--danger); }
+  .badge-mid { background: rgba(255,170,0,0.15); color: var(--warning); border: 1px solid var(--warning); }
+  .badge-low { background: rgba(0,200,255,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
+
+  .card-icon {
+    position: absolute;
+    bottom: 20px; right: 20px;
+    font-size: 48px;
+    opacity: 0.08;
+    transition: opacity 0.3s;
+  }
+
+  .mine-card:hover .card-icon { opacity: 0.15; }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(30px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-header {
+    padding: 32px 40px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: sticky;
+    top: 0;
+    background: var(--surface2);
+    z-index: 1;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+  }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 40px; height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .modal-close:hover { border-color: var(--danger); color: var(--danger); }
+  .modal-body { padding: 32px 40px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .info-item {
+    background: var(--bg);
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+  }
+
+  .info-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .info-value { font-size: 14px; font-weight: 600; }
+
+  .warning-box {
+    background: rgba(255,34,34,0.08);
+    border: 1px solid rgba(255,34,34,0.3);
+    border-left: 4px solid var(--danger);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .warning-box h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--danger);
+    margin-bottom: 10px;
+  }
+
+  .warning-box p { font-size: 13px; line-height: 1.6; color: var(--text-muted); }
+
+  .safe-box {
+    background: rgba(200,255,0,0.05);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .safe-box h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .safe-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .safe-box ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .safe-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
+
+  #rules { background: var(--bg); }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .rule-card:hover { border-color: rgba(200,255,0,0.4); }
+
+  .rule-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    line-height: 1;
+    color: rgba(200,255,0,0.06);
+    position: absolute;
+    top: -10px; right: -10px;
+  }
+
+  .rule-icon { font-size: 36px; margin-bottom: 20px; }
+  .rule-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 12px; color: var(--accent); }
+  .rule-text { font-size: 13px; line-height: 1.7; color: var(--text-muted); }
+
+  #quiz { background: var(--surface); }
+
+  .quiz-container { max-width: 720px; margin: 0 auto; }
+
+  .quiz-progress { display: flex; gap: 4px; margin-bottom: 40px; }
+
+  .progress-dot { flex: 1; height: 4px; background: var(--border); transition: background 0.3s; }
+  .progress-dot.done { background: var(--accent); }
+  .progress-dot.current { background: var(--accent); animation: blink 1s ease-in-out infinite; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .quiz-question-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 16px; }
+  .quiz-question { font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1.2; margin-bottom: 32px; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+  .quiz-option {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 18px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: var(--text);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: rgba(200,255,0,0.04); }
+  .quiz-option.correct { border-color: var(--accent); background: rgba(200,255,0,0.08); color: var(--accent); }
+  .quiz-option.wrong { border-color: var(--danger); background: rgba(255,34,34,0.08); color: var(--danger); }
+  .quiz-option:disabled { cursor: default; }
+
+  .option-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .quiz-option.correct .option-letter { border-color: var(--accent); background: var(--accent); color: #0a0c0a; }
+  .quiz-option.wrong .option-letter { border-color: var(--danger); background: var(--danger); color: #fff; }
+
+  .quiz-feedback { padding: 20px 24px; margin-bottom: 24px; display: none; font-size: 14px; line-height: 1.6; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(200,255,0,0.06); border-left: 4px solid var(--accent); color: var(--text-muted); }
+  .quiz-feedback.wrong-fb { background: rgba(255,34,34,0.06); border-left: 4px solid var(--danger); color: var(--text-muted); }
+
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+  .quiz-score { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--accent); }
+
+  .quiz-result { text-align: center; padding: 48px 0; display: none; }
+  .quiz-result.show { display: block; }
+  .result-score { font-family: 'Bebas Neue', sans-serif; font-size: 96px; color: var(--accent); line-height: 1; }
+  .result-label { font-size: 16px; color: var(--text-muted); margin-top: 8px; margin-bottom: 32px; }
+
+  #map-section { background: var(--bg); }
+
+  .field-scene {
+    position: relative;
+    height: 420px;
+    background: linear-gradient(to bottom, #111811 0%, #1a251a 40%, #111811 100%);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .field-ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(to bottom, #1e2d1e 0%, #152015 100%);
+  }
+
+  .field-safe-path {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    height: 100%;
+    background: rgba(200,255,0,0.04);
+    border-left: 2px dashed rgba(200,255,0,0.3);
+    border-right: 2px dashed rgba(200,255,0,0.3);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .path-label {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .field-item {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 2;
+  }
+
+  .field-item:hover { transform: scale(1.3); }
+  .field-item .item-icon { font-size: 28px; display: block; }
+
+  .item-tooltip {
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+    min-width: 160px;
+  }
+
+  .field-item:hover .item-tooltip { opacity: 1; }
+  .item-tooltip .tip-name { font-weight: 700; color: var(--danger); margin-bottom: 4px; font-size: 13px; }
+
+  .item-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--border);
+  }
+
+  .map-legend { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+  .legend-dot { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+
+  #emergency { background: #0d0000; border-top: 2px solid var(--danger); }
+
+  .emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .emergency-card {
+    background: rgba(255,34,34,0.05);
+    border: 1px solid rgba(255,34,34,0.2);
+    padding: 28px 24px;
+    transition: all 0.2s;
+  }
+
+  .emergency-card:hover { border-color: var(--danger); background: rgba(255,34,34,0.1); }
+  .emergency-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--danger); line-height: 1; margin-bottom: 4px; }
+  .emergency-service { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .emergency-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  footer {
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--accent); }
+  .footer-text { font-size: 12px; color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    nav { display: none; }
+    section { padding: 64px 24px; }
+    #hero { padding: 100px 24px 64px; }
+    .info-grid { grid-template-columns: 1fr; }
+    footer { padding: 32px 24px; flex-direction: column; }
+    .modal-body { padding: 24px; }
+    .modal-header { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">МІН<span>!</span>НА БЕЗПЕКА</div>
+  <nav>
+    <a onclick="scrollToSection('#catalog')">Типи Мін</a>
+    <a onclick="scrollToSection('#rules')">Правила</a>
+    <a onclick="scrollToSection('#quiz')">Тест</a>
+    <a onclick="scrollToSection('#map-section')">Розпізнавання</a>
+    <a onclick="scrollToSection('#emergency')">Екстрені Служби</a>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="danger-strip"></div>
+  <div class="hero-tag">// НАВЧАЛЬНО-ІНФОРМАЦІЙНИЙ ПОРТАЛ</div>
+  <div class="hero-title">
+    <div class="line1">МІННА</div>
+    <div class="line2">БЕЗПЕКА</div>
+    <div class="line3">УКРАЇНИ</div>
+  </div>
+  <p class="hero-desc">
+    Навчальний ресурс про вибухонебезпечні предмети, міни та пастки.
+    <strong>Ніколи не торкайтеся незнайомих предметів.</strong>
+    Знання рятує життя — вивчіть правила безпеки сьогодні.
+  </p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="scrollToSection('#catalog')">ВИВЧИТИ ТИПИ МІН</button>
+    <button class="btn-secondary" onclick="scrollToSection('#rules')">ПРАВИЛА БЕЗПЕКИ</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="num">67+</div><div class="label">Типів мін у світі</div></div>
+    <div class="stat-item"><div class="num">30%</div><div class="label">Території України під загрозою</div></div>
+    <div class="stat-item"><div class="num">100р.</div><div class="label">Термін небезпечності мін</div></div>
+  </div>
+</section>
+
+<div class="alert-banner">
+  <span class="icon">⚠️</span>
+  <p><strong>УВАГА!</strong> Цей ресурс є виключно освітнім. При виявленні підозрілих предметів — негайно відійдіть і зателефонуйте: <strong>101</strong></p>
+</div>
+
+<section id="catalog">
+  <div class="section-label">// БАЗА ЗНАНЬ</div>
+  <div class="section-title">ТИПИ НЕБЕЗПЕЧНИХ ПРЕДМЕТІВ</div>
+  <div class="catalog-tabs">
+    <button class="tab-btn active" onclick="filterCards('all', this)">ВСІ</button>
+    <button class="tab-btn" onclick="filterCards('prot', this)">ПРОТИПІХОТНІ</button>
+    <button class="tab-btn" onclick="filterCards('prot-tank', this)">ПРОТИТАНКОВІ</button>
+    <button class="tab-btn" onclick="filterCards('cluster', this)">КАСЕТНІ</button>
+    <button class="tab-btn" onclick="filterCards('trap', this)">ПАСТКИ</button>
+    <button class="tab-btn" onclick="filterCards('uxo', this)">НВП</button>
+  </div>
+  <div class="catalog-grid" id="catalogGrid"></div>
+</section>
+
+<section id="rules">
+  <div class="section-label">// КРИТИЧНО ВАЖЛИВО</div>
+  <div class="section-title">12 ПРАВИЛ ВИЖИВАННЯ</div>
+  <div class="rules-grid" id="rulesGrid"></div>
+</section>
+
+<section id="quiz">
+  <div class="section-label">// ПЕРЕВІР СЕБЕ</div>
+  <div class="section-title">ТЕСТ НА ЗНАННЯ</div>
+  <div class="quiz-container">
+    <div id="quizMain">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="quiz-question-num" id="questionNum"></div>
+      <div class="quiz-question" id="questionText"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <div class="quiz-score">Правильно: <span id="scoreDisplay">0</span></div>
+        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">ДАЛІ →</button>
+      </div>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="result-score" id="finalScore"></div>
+      <div class="result-label" id="resultLabel"></div>
+      <button class="btn-primary" onclick="restartQuiz()">ПРОЙТИ ЗНОВУ</button>
+    </div>
+  </div>
+</section>
+
+<section id="map-section">
+  <div class="section-label">// РОЗПІЗНАВАННЯ</div>
+  <div class="section-title">ЯК ВИГЛЯДАЄ НЕБЕЗПЕКА</div>
+  <p style="color:var(--text-muted); margin-bottom: 32px; font-size: 14px; max-width: 600px; line-height: 1.7;">
+    Навіть у полі чи лісі небезпека не завжди очевидна. Наведіть курсор на елементи нижче, щоб дізнатись про ознаки небезпеки.
+  </p>
+  <div style="background:var(--surface); border:1px solid var(--border); padding:40px;">
+    <div class="field-scene" id="fieldScene">
+      <div class="field-safe-path"><div class="path-label">БЕЗПЕЧНА ЗОНА</div></div>
+      <div class="field-ground"></div>
+    </div>
+    <div class="map-legend">
+      <div class="legend-item" style="color:var(--danger)"><div class="legend-dot"></div> Критично небезпечно</div>
+      <div class="legend-item" style="color:var(--warning)"><div class="legend-dot"></div> Підозрілий предмет</div>
+      <div class="legend-item" style="color:var(--accent)"><div class="legend-dot"></div> Безпечна зона</div>
+      <div class="legend-item" style="color:var(--text-muted)"><div class="legend-dot"></div> Знак попередження</div>
+    </div>
+  </div>
+</section>
+
+<section id="emergency">
+  <div class="section-label">// ЕКСТРЕНІ КОНТАКТИ</div>
+  <div class="section-title" style="color:var(--danger)">СЛУЖБИ ПОРЯТУНКУ</div>
+  <p style="color:var(--text-muted); margin-bottom: 40px; font-size: 14px; line-height:1.7; max-width:600px">
+    При виявленні вибухонебезпечного предмету — відійдіть на відстань не менше 300 метрів та викличте відповідні служби.
+  </p>
+  <div class="emergency-grid">
+    <div class="emergency-card"><div class="emergency-num">101</div><div class="emergency-service">ДСНС України</div><div class="emergency-desc">Державна служба надзвичайних ситуацій. Виявлення та знешкодження вибухонебезпечних предметів.</div></div>
+    <div class="emergency-card"><div class="emergency-num">102</div><div class="emergency-service">Поліція</div><div class="emergency-desc">Національна поліція України. Охорона місця виявлення, організація оточення та евакуація населення.</div></div>
+    <div class="emergency-card"><div class="emergency-num">103</div><div class="emergency-service">Швидка Допомога</div><div class="emergency-desc">При поранених або постраждалих внаслідок вибуху. Не переміщайте поранених без необхідності.</div></div>
+    <div class="emergency-card"><div class="emergency-num">112</div><div class="emergency-service">Єдина Екстрена Служба</div><div class="emergency-desc">Універсальний номер екстреної допомоги. Доступний з мобільного навіть без SIM-карти.</div></div>
+    <div class="emergency-card"><div class="emergency-num">1648</div><div class="emergency-service">Гаряча Лінія ДСНС</div><div class="emergency-desc">Безкоштовна гаряча лінія щодо роз'яснень та порядку дій при виявленні вибухонебезпечних предметів.</div></div>
+    <div class="emergency-card"><div class="emergency-num">0–800</div><div class="emergency-service">Психологічна допомога</div><div class="emergency-desc">0-800-505-170. Безкоштовна психологічна підтримка для постраждалих та очевидців вибухів.</div></div>
+  </div>
+  <div style="margin-top: 40px; background: rgba(255,34,34,0.06); border: 1px solid rgba(255,34,34,0.2); border-left: 4px solid var(--danger); padding: 24px 28px;">
+    <h3 style="font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--danger); margin-bottom:16px; letter-spacing:1px;">АЛГОРИТМ ДІЙ ПРИ ВИЯВЛЕННІ</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:20px;">
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--danger);line-height:1;flex-shrink:0">1</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ЗУПИНІТЬСЯ і не рухайтеся. Оцініть ситуацію. Не панікуйте.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--warning);line-height:1;flex-shrink:0">2</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ВІДІЙДІТЬ тим же шляхом яким прийшли, ступаючи у власні сліди.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent3);line-height:1;flex-shrink:0">3</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ПОВІДОМТЕ службам порятунку: 101 або 112. Точне місце.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);line-height:1;flex-shrink:0">4</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ПОПЕРЕДЬТЕ інших людей не наближатись до небезпечної зони.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">МІН! НА БЕЗПЕКА</div>
+  <p class="footer-text">Цей портал створено виключно з освітньою метою. Інформація не замінює професійного навчання. Лише сертифіковані спеціалісти ДСНС мають право поводитись з вибухонебезпечними предметами.</p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalClick(event)">
+  <div class="modal" id="mineModal">
+    <div class="modal-header">
+      <div>
+        <div class="card-category" id="modalCategory"></div>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeMineModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const minesData = [
+  { id:1, category:'prot', name:'ПМН-2', short:'Радянська протипіхотна натискна міна. Одна з найпоширеніших в Україні.', danger:'high', icon:'💀',
+    full:{ type:'Протипіхотна натискна', origin:'СРСР / Росія', trigger:'Натискний — 8–25 кг', explosive:'ТНТ, 40г', size:'Ø120×46мм', color:'Темно-зелена, темно-коричнева',
+      signs:'Круглий пластиковий корпус, злегка піднятий над землею. Може бути частково прихована під листям або землею.',
+      warning:'Надзвичайно небезпечна. Чутлива до натиску. Може зберігати боєздатність десятки років. Масово застосовувалась у конфліктах на Донбасі.',
+      rules:['Не наближайтесь','Не намагайтесь пересунути або знешкодити','Позначте місце та відійдіть на 300м','Зателефонуйте 101'] } },
+  { id:2, category:'prot', name:'МОН-50', short:'Протипіхотна осколкова направлена міна. Уражає металевими кульками у секторі 54°.', danger:'high', icon:'⚠️',
+    full:{ type:'Протипіхотна направлена осколкова', origin:'СРСР / Росія', trigger:'Натискний, розтяжка або дистанційний', explosive:'ПВВ-5А, 700г', size:'226×68×59мм', color:'Зелена, на металевих ніжках',
+      signs:'Прямокутна кришка на металевих ніжках. Може бути у траві. Зворотна сторона з написом "ОБРАТНАЯ СТОРОНА БЕЗОПАСНА".',
+      warning:'Уражає до 50 метрів металевими кульками. Смертельно небезпечна. Часто встановлюється з розтяжкою.',
+      rules:['Не торкатись і не смикати дроти поруч','Обходьте широкою дугою','Повідомте 101','Не заходьте у зону ураження'] } },
+  { id:3, category:'prot', name:'ПФМ-1 "Метелик"', short:'Міна-метелик. Форма приваблює дітей. Надзвичайно небезпечна для дітей!', danger:'high', icon:'🦋',
+    full:{ type:'Протипіхотна авіаційна розсіювана', origin:'СРСР / Росія', trigger:'Натискний або похилення', explosive:'Рідка вибухівка, 40мл', size:'120×65×20мм', color:'Зелена, оливкова, камуфляж',
+      signs:'Форма схожа на метелика або листок. Пластиковий корпус. Маленький розмір. Розсіюється з літаків у великих кількостях.',
+      warning:'КРИТИЧНО НЕБЕЗПЕЧНА ДЛЯ ДІТЕЙ! Форма метелика приваблює дітей. При підніманні або натисканні спрацьовує.',
+      rules:['Негайно відвести дітей від місця виявлення','НІКОЛИ не піднімати','Не наступати','Зателефонуйте 101'] } },
+  { id:4, category:'prot-tank', name:'ТМ-62М', short:'Протитанкова металева міна. Найпоширеніша в Україні протитанкова міна.', danger:'high', icon:'🔴',
+    full:{ type:'Протитанкова натискна', origin:'СРСР / Росія', trigger:'Натискний — 150–500 кг', explosive:'ТНТ, 7–8.5 кг', size:'Ø320×128мм', color:'Темно-зелена, металевий або пластиковий корпус',
+      signs:'Велика кругла міна (32см у діаметрі). Найчастіше закопана. Може мати вертикальний штир-датчик.',
+      warning:'Незважаючи на назву — смертельно небезпечна для людини. 7–8кг ТНТ знищать будь-яку техніку та вб\'ють у радіусі кількох метрів.',
+      rules:['Не наступати на підозрілі здуття ґрунту','При виявленні — позначте та викличте 101','Не намагатись викопати або перемістити'] } },
+  { id:5, category:'prot-tank', name:'ТМ-62П3', short:'Пластикова протитанкова міна. Важко виявляється металодетекторами.', danger:'high', icon:'🟡',
+    full:{ type:'Протитанкова, мінімально-металева', origin:'СРСР / Росія', trigger:'Натискний — 250–500 кг', explosive:'МС, 7.5 кг', size:'Ø320×108мм', color:'Зелена або чорна пластик',
+      signs:'Округла, пластикова. Деколи видно краї пластику або характерне здуття ґрунту.',
+      warning:'Пластиковий корпус робить її практично невидимою для стандартних металодетекторів.',
+      rules:['Використовуйте тільки перевірені шляхи','При виявленні — 101','Не намагатись самостійно знешкодити'] } },
+  { id:6, category:'cluster', name:'ПТАБ-2.5', short:'Протитанкова авіабомба. Розсіюється у великій кількості з авіації. До 30% невибухів.', danger:'high', icon:'💥',
+    full:{ type:'Касетний авіаційний бойовий елемент', origin:'СРСР / Росія', trigger:'Інерційний або самоліквідатор', explosive:'Кумулятивний, 1.5кг загальна маса', size:'Ø65×130мм', color:'Срібляста, жовта, олива',
+      signs:'Невеличкий циліндр з хвостовим оперенням. До 30% не підриваються при падінні. Розсіюється десятками з касети.',
+      warning:'До 30% не вибухають при падінні, залишаючись небезпечними. Чутливі до будь-якого руху. Розсіяні на великих площах.',
+      rules:['Небезпечна зона 50м від кожного елемента','При виявленні — 101','Не намагатись знешкодити самостійно'] } },
+  { id:7, category:'cluster', name:'Суббоєприпаси BM-1', short:'Малі касетні елементи. Висока частота невибухів. Дуже небезпечні.', danger:'high', icon:'🔶',
+    full:{ type:'Касетний авіаційний бойовий елемент (малий)', origin:'Різного походження', trigger:'Інерційний або уповільнювач', explosive:'Кумулятивний', size:'Ø45–70мм',color:'Жовта, зелена, сіра',
+      signs:'Дуже маленький, схожий на батарейку або іграшку. Хвостове оперення може бути відірвано.',
+      warning:'Через малий розмір легко сплутати з побутовими предметами. Висока частота невибухів — особлива небезпека.',
+      rules:['Не підбирати предмети схожі на іграшки або батарейки','Дітям не торкатись невідомих предметів','Зателефонуйте 101'] } },
+  { id:8, category:'trap', name:'Розтяжка', short:'Стандартна мінна розтяжка. Тонкий дріт підключений до запалу — граната або міна.', danger:'high', icon:'🧵',
+    full:{ type:'Детонуючий пристрій з дротяним спусковим механізмом', origin:'Різного походження', trigger:'Натяг дроту або нитки', explosive:'Граната, міна або саморобний пристрій', size:'Різний', color:'Тонкий дріт або нитка, часто невидима',
+      signs:'Тонкий дріт на висоті 5–50см від землі. Прикріплений до дерева, паркану, стовпа. У будівлях — до дверей або ящиків.',
+      warning:'Практично невидима вночі або в густій траві. Дуже поширена в зонах збройних конфліктів.',
+      rules:['Перевіряйте рамки дверей перед відкриттям','При виявленні дроту — ЗУПИНІТЬСЯ і відступіть','Зателефонуйте 101'] } },
+  { id:9, category:'trap', name:'Пастка-сюрприз', short:'Замаскований вибуховий пристрій у побутових предметах: іграшка, телефон, гаманець.', danger:'high', icon:'🎭',
+    full:{ type:'Саморобний вибуховий пристрій / замаскована пастка', origin:'Різного походження', trigger:'Піднімання, відкривання, натискання', explosive:'Різний', size:'Різний', color:'Будь-який — маскується під побутові предмети',
+      signs:'Будь-який покинутий привабливий предмет: іграшка, телефон, гаманець, пляшка, валіза.',
+      warning:'Психологічна пастка — розрахована на те, що люди підберуть привабливий предмет. Особливо небезпечна для дітей.',
+      rules:['НІКОЛИ не піднімайте покинуті предмети в зонах конфлікту','Навчіть дітей: "Чуже — не чіпай"','Підозрілий предмет → повідомте 102'] } },
+  { id:10, category:'uxo', name:'Авіабомба НВП', short:'Нерозірвана авіабомба. Може роками залишатись у ґрунті повністю боєздатною.', danger:'high', icon:'⚫',
+    full:{ type:'Авіаційний боєприпас, що не вибухнув', origin:'Різного походження', trigger:'Пошкодження, нагрів, вібрація', explosive:'Від 50 до 1500кг', size:'Від 50см до кількох метрів', color:'Темно-зелена або сіра, може бути вкрита іржею',
+      signs:'Великий циліндричний предмет у ґрунті або на поверхні. Може мати хвостове оперення. Іноді лише хвіст виглядає з-під землі.',
+      warning:'НАДЗВИЧАЙНО НЕБЕЗПЕЧНА! Може місяцями залишатись боєздатною. При виявленні — евакуюйте всіх у радіусі 1 км.',
+      rules:['Евакуюйте всіх у радіусі 1км','Не наближайтесь ближче 300м','Зателефонуйте 101 та опишіть предмет'] } },
+  { id:11, category:'uxo', name:'Артснаряд НВП', short:'Артилерійський снаряд, що не вибухнув. Вкрай нестабільний після удару.', danger:'high', icon:'🔩',
+    full:{ type:'Нерозірваний артилерійський боєприпас', origin:'Різного походження', trigger:'Вібрація, нагрів, пошкодження', explosive:'ТНТ або інша речовина, 0.5–10кг', size:'30–155мм у діаметрі', color:'Металевий, часто вкритий іржею або деформований',
+      signs:'Металевий циліндр з конічним носом. Може бути на поверхні або вкопаний. Часто деформований при ударі.',
+      warning:'Через деформацію при ударі — вкрай нестабільний. Може вибухнути від найменшого поштовху або нагріву.',
+      rules:['Не торкатись навіть якщо виглядає "старим"','Не розпалювати вогнище поруч','Зателефонуйте 101'] } },
+  { id:12, category:'uxo', name:'Ручна граната НВП', short:'Нерозірвана ручна граната. Зустрічається у покинутих позиціях та будівлях.', danger:'mid', icon:'🥚',
+    full:{ type:'Нерозірваний ручний боєприпас', origin:'Різного походження', trigger:'Витягнення чеки, нагрів, пошкодження', explosive:'ТНТ або гексоген, 60–70г', size:'70–110мм у висоту', color:'Темно-зелена, чорна, металева',
+      signs:'Маленький яйцеподібний або циліндричний предмет. Може мати чеку (металеве кільце) або без неї.',
+      warning:'Граната без чеки — надзвичайно небезпечна. Навіть з чекою — може вибухнути від пошкодження корпусу.',
+      rules:['Не торкатись','Відійдіть на 300м та зателефонуйте 101','Не намагатись перевірити стан предмету'] } }
+];
+
+const rulesData = [
+  { num:'01', icon:'🚫', title:'НЕ ТОРКАЙСЯ', text:'Ніколи не торкайтеся, не піднімайте і не пересувайте незнайомі предмети. Навіть інертна на вигляд міна може миттєво спрацювати.' },
+  { num:'02', icon:'👁️', title:'ДИВИСЬ ПІД НОГИ', text:'Завжди дивіться куди ступаєте. Натягнуті нитки, дроти, незвичні горбки на землі — ознаки небезпеки.' },
+  { num:'03', icon:'🛤️', title:'ТІЛЬКИ ВІДОМІ ШЛЯХИ', text:'Рухайтеся лише перевіреними стежками та дорогами. Не сходьте з асфальту в незнайомих місцях.' },
+  { num:'04', icon:'📞', title:'НЕГАЙНО ПОВІДОМ', text:'При виявленні підозрілого предмету — відійдіть на безпечну відстань (мінімум 300м) і зателефонуйте 101.' },
+  { num:'05', icon:'🏚️', title:'ОБЕРЕЖНО В БУДІВЛЯХ', text:'Покинуті будівлі, підвали, горища можуть бути заміновані. Не відкривайте двері та ящики у занедбаних місцях.' },
+  { num:'06', icon:'🎁', title:'НЕ БРИ РЕЧІ', text:'Не підбирайте покинуті іграшки, телефони, гаманці — вони можуть бути замаскованими пастками.' },
+  { num:'07', icon:'👦', title:'ПОЯСНИ ДІТЯМ', text:'Розкажіть дітям про небезпеку. Навчіть їх правилу "Побачив — відійди — повідом". Діти часто підбирають незнайомі предмети через цікавість.' },
+  { num:'08', icon:'🌧️', title:'ПІСЛЯ ДОЩУ — ОБЕРЕЖНО', text:'Після зливи або повені міни можуть виходити на поверхню або переміщатись. Будьте особливо уважні.' },
+  { num:'09', icon:'🐄', title:'ТВАРИНИ — ПОПЕРЕДЖЕННЯ', text:'Загибель або поранення тварин може свідчити про наявність мін на певній території.' },
+  { num:'10', icon:'🚜', title:'ПОЛЯ ТА САДИ', text:'Не виходьте на сільськогосподарські поля без дозволу та перевірки. Рілля може бути ще не розміновано.' },
+  { num:'11', icon:'💣', title:'НЕ ГАСІТЬ ПОЖЕЖУ', text:'Якщо в місці пожежі є підозра на наявність боєприпасів — не намагайтеся гасити самостійно. Дочекайтеся фахівців.' },
+  { num:'12', icon:'🗺️', title:'СЛІДКУЙ ЗА КАРТАМИ', text:'Використовуйте офіційні карти мінної небезпеки від ДСНС перед тим, як рухатись у потенційно небезпечних районах.' }
+];
+
+const quizData = [
+  { q:'ЩО РОБИТИ ЯКЩО ВИ ЗНАЙШЛИ ПІДОЗРІЛИЙ ПРЕДМЕТ?', options:['Підняти і розглянути ближче','Сфотографувати впритул','Відійти тим же шляхом і зателефонувати 101','Накрити предмет і залишитись чекати'], correct:2, feedback:'Правильно! Відступіть тим же шляхом (у власні сліди), на відстань не менше 300 метрів і зателефонуйте до ДСНС за номером 101.' },
+  { q:'ЯКА ОЗНАКА РОЗТЯЖКИ?', options:['Великий предмет на землі','Тонкий дріт або нитка на висоті 5–50см','Запах пороху','Деформований ґрунт'], correct:1, feedback:'Розтяжка — це зазвичай тонкий металевий дріт або нитка, натягнута на висоті 5–50 сантиметрів від землі між деревами, кущами або іншими предметами.' },
+  { q:'ЧОМУ МІНА "МЕТЕЛИК" ОСОБЛИВО НЕБЕЗПЕЧНА ДЛЯ ДІТЕЙ?', options:['Вона завжди яскравого кольору','Вона видає звук','Форма нагадує іграшку або листок','Вона дуже велика і помітна'], correct:2, feedback:'Міна ПФМ-1 ("метелик") має форму, яка нагадує метелика або листок. Це приваблює дітей, які можуть підняти її, думаючи що це іграшка.' },
+  { q:'НА ЯКУ МІНІМАЛЬНУ ВІДСТАНЬ ПОТРІБНО ВІДІЙТИ ВІД ЗНАЙДЕНОЇ МІНИ?', options:['Не менше 10 метрів','Не менше 50 метрів','Не менше 100 метрів','Не менше 300 метрів'], correct:3, feedback:'Мінімальна безпечна відстань — 300 метрів. Для великих боєприпасів (авіабомб, снарядів) рекомендована відстань евакуації — 1 кілометр.' },
+  { q:'ЧИ МОЖНА ЗДАВАТИ ЗНАЙДЕНИЙ СНАРЯД У МЕТАЛОБРУХТ?', options:['Так, якщо він старий і проіржавілий','Так, якщо він без запалу','Ні — зовнішній стан не впливає на небезпеку','Так, якщо знайдений у полі'], correct:2, feedback:'Ні! Іржавий снаряд може бути навіть небезпечнішим через нестабільність вибухівки. Категорично заборонено здавати знайдені боєприпаси у металобрухт.' },
+  { q:'ЯКИ ДІЇ ПРАВИЛЬНІ ЯКЩО ПОЧУЛИ ВИБУХ НЕПОДАЛІК?', options:['Побігти подивитись що сталося','Лягти на землю і закрити голову руками','Зателефонувати друзям','Продовжувати рух'], correct:1, feedback:'При звуці вибуху поруч — негайно ляжте на землю, закрийте голову руками. Це захистить від осколків. Після того як стихне — відповзіть та зателефонуйте 101.' },
+  { q:'ЯКИЙ НОМЕР ДСНС УКРАЇНИ?', options:['102','103','101','104'], correct:2, feedback:'Номер ДСНС — 101. Також можна дзвонити на 112, який доступний з будь-якого мобільного навіть без SIM-карти.' },
+  { q:'ЩО РОБИТИ ЯКЩО ПОБАЧИЛИ ГРАНАТУ У ПОКИНУТОМУ БУДИНКУ?', options:['Перевірити чи є чека','Взяти і викинути у воду','Не торкатись, відійти і зателефонувати 101','Накрити ковдрою'], correct:2, feedback:'Ні в якому разі не торкайтесь і не намагайтесь перевірити стан гранати. Відійдіть на безпечну відстань та зателефонуйте 101.' }
+];
+
+const fieldItems = [
+  { x:12, y:52, icon:'🚧', name:'Знак небезпеки', desc:'Попередження про мінне поле.' },
+  { x:25, y:68, icon:'💀', name:'ПМН-2 (прихована)', desc:'Підозріле здуття ґрунту. Можлива міна!' },
+  { x:40, y:55, icon:'🧵', name:'Розтяжка', desc:'Тонкий дріт між кущами. Небезпечно!' },
+  { x:68, y:60, icon:'🦋', name:'ПФМ-1 "Метелик"', desc:'Схожа на листок. Не піднімати!' },
+  { x:58, y:78, icon:'🔩', name:'Снаряд НВП', desc:'Нерозірваний снаряд. Смертельна небезпека!' },
+  { x:82, y:65, icon:'🎁', name:'Підозрілий предмет', desc:'Покинута сумка. Можлива пастка!' },
+  { x:80, y:35, icon:'🚧', name:'Знак небезпеки', desc:'Межа небезпечної зони.' },
+];
+
+let currentQuestion = 0, score = 0, answered = false;
+
+function getCategoryLabel(cat) {
+  return { prot:'// ПРОТИПІХОТНА', 'prot-tank':'// ПРОТИТАНКОВА', cluster:'// КАСЕТНА', trap:'// ПАСТКА / РОЗТЯЖКА', uxo:'// НВП' }[cat] || cat;
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('catalogGrid');
+  const items = cat === 'all' ? minesData : minesData.filter(m => m.category === cat);
+  grid.innerHTML = items.map(m => `
+    <div class="mine-card danger-${m.danger}" onclick="openMineModal(${m.id})">
+      <div class="card-category">${getCategoryLabel(m.category)}</div>
+      <div class="card-name">${m.name}</div>
+      <p class="card-desc">${m.short}</p>
+      <span class="danger-badge badge-${m.danger}">${m.danger==='high'?'⚠ КРИТИЧНА НЕБЕЗПЕКА':m.danger==='mid'?'! НЕБЕЗПЕЧНО':'ℹ ОБЕРЕЖНО'}</span>
+      <div class="card-icon">${m.icon}</div>
+    </div>
+  `).join('');
+}
+
+function openMineModal(id) {
+  const m = minesData.find(x => x.id === id);
+  if (!m) return;
+  const f = m.full;
+  document.getElementById('modalCategory').textContent = getCategoryLabel(m.category);
+  document.getElementById('modalTitle').textContent = m.name;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="info-grid">
+      <div class="info-item"><div class="info-label">Тип</div><div class="info-value">${f.type}</div></div>
+      <div class="info-item"><div class="info-label">Походження</div><div class="info-value">${f.origin}</div></div>
+      <div class="info-item"><div class="info-label">Спуск</div><div class="info-value">${f.trigger}</div></div>
+      <div class="info-item"><div class="info-label">Вибухова речовина</div><div class="info-value">${f.explosive}</div></div>
+      <div class="info-item"><div class="info-label">Розміри</div><div class="info-value">${f.size}</div></div>
+      <div class="info-item"><div class="info-label">Зовнішній вигляд</div><div class="info-value">${f.color}</div></div>
+    </div>
+    <div class="warning-box"><h4>⚠ Ознаки виявлення</h4><p>${f.signs}</p></div>
+    <div class="warning-box"><h4>☠ Попередження про небезпеку</h4><p>${f.warning}</p></div>
+    <div class="safe-box"><h4>✓ Правила безпеки</h4><ul>${f.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMineModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeMineModal();
+}
+
+function renderRules() {
+  document.getElementById('rulesGrid').innerHTML = rulesData.map(r => `
+    <div class="rule-card">
+      <div class="rule-num">${r.num}</div>
+      <div class="rule-icon">${r.icon}</div>
+      <div class="rule-title">${r.title}</div>
+      <p class="rule-text">${r.text}</p>
+    </div>
+  `).join('');
+}
+
+function renderQuiz() {
+  if (currentQuestion >= quizData.length) { showResult(); return; }
+  const q = quizData[currentQuestion];
+  answered = false;
+  const letters = ['А','Б','В','Г'];
+  document.getElementById('quizProgress').innerHTML = quizData.map((_,i) =>
+    `<div class="progress-dot ${i<currentQuestion?'done':i===currentQuestion?'current':''}"></div>`).join('');
+  document.getElementById('questionNum').textContent = `// ПИТАННЯ ${currentQuestion+1} З ${quizData.length}`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('quizOptions').innerHTML = q.options.map((opt,i) =>
+    `<button class="quiz-option" onclick="selectAnswer(${i})"><span class="option-letter">${letters[i]}</span>${opt}</button>`).join('');
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback'; fb.textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  document.getElementById('scoreDisplay').textContent = score;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQuestion];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  opts[q.correct].classList.add('correct');
+  if (idx !== q.correct) opts[idx].classList.add('wrong');
+  else score++;
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = q.feedback;
+  fb.className = `quiz-feedback show ${idx===q.correct?'correct-fb':'wrong-fb'}`;
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function nextQuestion() { currentQuestion++; renderQuiz(); }
+
+function showResult() {
+  document.getElementById('quizMain').style.display = 'none';
+  document.getElementById('quizResult').classList.add('show');
+  const pct = Math.round(score/quizData.length*100);
+  document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
+  document.getElementById('resultLabel').textContent =
+    pct>=90 ? '🏆 Відмінно! Ви добре знаєте правила мінної безпеки.' :
+    pct>=70 ? '✅ Добре! Але повторіть матеріал ще раз.' :
+    pct>=50 ? '⚠️ Задовільно. Прочитайте всі правила уважно.' :
+    '❌ Недостатньо. Ваше життя залежить від цих знань — вивчіть їх!';
+}
+
+function restartQuiz() {
+  currentQuestion = 0; score = 0; answered = false;
+  document.getElementById('quizMain').style.display = 'block';
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuiz();
+}
+
+function renderField() {
+  const scene = document.getElementById('fieldScene');
+  fieldItems.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'field-item';
+    el.style.cssText = `left:${item.x}%;top:${item.y}%`;
+    el.innerHTML = `<span class="item-icon">${item.icon}</span>
+      <div class="item-tooltip"><div class="tip-name">${item.name}</div><div>${item.desc}</div></div>`;
+    scene.appendChild(el);
+  });
+}
+
+function scrollToSection(sel) {
+  document.querySelector(sel).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Init
+filterCards('all', document.querySelector('.tab-btn.active'));
+renderRules();
+renderQuiz();
+renderField();
+</script>
+</body>
+</html>
