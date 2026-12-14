@@ -3,1151 +3,1704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мінна Безпека — Навчальний Портал</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Інтерактивний посібник «Мінна безпека»: види вибухонебезпечних предметів, правила безпечної поведінки та алгоритм дій у разі виявлення. Шосткинський фаховий медичний коледж.">
+<meta name="theme-color" content="#F6F0E4">
+<title>Мінна безпека — інтерактивний посібник · Шосткинський фаховий медичний коледж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0c0a;
-    --surface: #111512;
-    --surface2: #161a16;
-    --accent: #c8ff00;
-    --accent2: #ff4d00;
-    --accent3: #00c8ff;
-    --danger: #ff2222;
-    --text: #e8ede8;
-    --text-muted: #7a8c7a;
-    --border: #2a342a;
-    --warning: #ffaa00;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Montserrat', sans-serif;
-    overflow-x: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 48px;
-    background: rgba(10,12,10,0.92);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-  }
-
-  .logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    letter-spacing: 4px;
-    color: var(--accent);
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .logo span { color: var(--danger); }
-
-  nav { display: flex; gap: 32px; }
-
-  nav a {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-    cursor: pointer;
-  }
-
-  nav a:hover { color: var(--accent); }
-
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 120px 48px 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(200,255,0,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200,255,0,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: gridPan 20s linear infinite;
-  }
-
-  @keyframes gridPan {
-    0% { background-position: 0 0; }
-    100% { background-position: 60px 60px; }
-  }
-
-  .danger-strip {
-    position: absolute;
-    top: 140px; right: -60px;
-    width: 320px; height: 32px;
-    background: repeating-linear-gradient(
-      -45deg,
-      var(--accent2) 0px, var(--accent2) 20px,
-      #1a1a1a 20px, #1a1a1a 40px
-    );
-    transform: rotate(12deg);
-    opacity: 0.6;
-  }
-
-  .hero-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 3px;
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.6s 0.2s forwards;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(72px, 12vw, 160px);
-    line-height: 0.92;
-    letter-spacing: -2px;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.4s forwards;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-title .line1 { color: var(--text); }
-  .hero-title .line2 { color: var(--accent); }
-  .hero-title .line3 { color: transparent; -webkit-text-stroke: 1px rgba(200,255,0,0.4); }
-
-  .hero-desc {
-    max-width: 560px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text-muted);
-    margin-top: 32px;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.6s forwards;
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-desc strong { color: var(--danger); }
-
-  .hero-ctas {
-    display: flex;
-    gap: 16px;
-    margin-top: 48px;
-    flex-wrap: wrap;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.8s forwards;
-    position: relative;
-    z-index: 1;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0a0c0a;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 16px 36px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-  }
-
-  .btn-primary:hover { background: #d4ff1a; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,255,0,0.3); }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 16px 36px;
-    border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  .hero-stats {
-    display: flex;
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 32px;
-    border-top: 1px solid var(--border);
-    opacity: 0;
-    animation: fadeUp 0.7s 1s forwards;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 1;
-  }
-
-  .stat-item .num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 42px;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .stat-item .label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-top: 4px;
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .alert-banner {
-    background: var(--danger);
-    padding: 14px 48px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    animation: pulse-bg 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-bg {
-    0%, 100% { background: #cc0000; }
-    50% { background: #ff2222; }
-  }
-
-  .alert-banner .icon { font-size: 22px; }
-
-  .alert-banner p {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #fff;
-  }
-
-  .alert-banner strong { font-size: 14px; }
-
-  section { padding: 100px 48px; }
-
-  .section-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(40px, 6vw, 80px);
-    line-height: 1;
-    margin-bottom: 48px;
-  }
-
-  #catalog { background: var(--surface); }
-
-  .catalog-tabs {
-    display: flex;
-    gap: 0;
-    border: 1px solid var(--border);
-    margin-bottom: 48px;
-    overflow-x: auto;
-    flex-wrap: wrap;
-  }
-
-  .tab-btn {
-    flex: 1;
-    min-width: 120px;
-    background: transparent;
-    border: none;
-    border-right: 1px solid var(--border);
-    padding: 16px 24px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .tab-btn:last-child { border-right: none; }
-  .tab-btn:hover { background: rgba(200,255,0,0.05); color: var(--text); }
-  .tab-btn.active { background: var(--accent); color: #0a0c0a; }
-
-  .catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2px;
-  }
-
-  .mine-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 32px;
-    cursor: pointer;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .mine-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent 60%, rgba(200,255,0,0.04));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .mine-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-  .mine-card:hover::before { opacity: 1; }
-  .mine-card.danger-high { border-left: 4px solid var(--danger); }
-  .mine-card.danger-mid { border-left: 4px solid var(--warning); }
-  .mine-card.danger-low { border-left: 4px solid var(--accent3); }
-
-  .card-category {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .card-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .card-desc {
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 20px;
-  }
-
-  .danger-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 5px 12px;
-  }
-
-  .badge-high { background: rgba(255,34,34,0.15); color: var(--danger); border: 1px solid var(--danger); }
-  .badge-mid { background: rgba(255,170,0,0.15); color: var(--warning); border: 1px solid var(--warning); }
-  .badge-low { background: rgba(0,200,255,0.15); color: var(--accent3); border: 1px solid var(--accent3); }
-
-  .card-icon {
-    position: absolute;
-    bottom: 20px; right: 20px;
-    font-size: 48px;
-    opacity: 0.08;
-    transition: opacity 0.3s;
-  }
-
-  .mine-card:hover .card-icon { opacity: 0.15; }
-
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.88);
-    z-index: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-    backdrop-filter: blur(8px);
-  }
-
-  .modal-overlay.open { opacity: 1; pointer-events: all; }
-
-  .modal {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    max-width: 760px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    transform: translateY(30px);
-    transition: transform 0.3s;
-  }
-
-  .modal-overlay.open .modal { transform: translateY(0); }
-
-  .modal-header {
-    padding: 32px 40px 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    position: sticky;
-    top: 0;
-    background: var(--surface2);
-    z-index: 1;
-  }
-
-  .modal-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 42px;
-    letter-spacing: 2px;
-  }
-
-  .modal-close {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
-    width: 40px; height: 40px;
-    font-size: 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .modal-close:hover { border-color: var(--danger); color: var(--danger); }
-  .modal-body { padding: 32px 40px; }
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-
-  .info-item {
-    background: var(--bg);
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-  }
-
-  .info-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .info-value { font-size: 14px; font-weight: 600; }
-
-  .warning-box {
-    background: rgba(255,34,34,0.08);
-    border: 1px solid rgba(255,34,34,0.3);
-    border-left: 4px solid var(--danger);
-    padding: 20px 24px;
-    margin-bottom: 24px;
-  }
-
-  .warning-box h4 {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--danger);
-    margin-bottom: 10px;
-  }
-
-  .warning-box p { font-size: 13px; line-height: 1.6; color: var(--text-muted); }
-
-  .safe-box {
-    background: rgba(200,255,0,0.05);
-    border: 1px solid rgba(200,255,0,0.2);
-    border-left: 4px solid var(--accent);
-    padding: 20px 24px;
-    margin-bottom: 24px;
-  }
-
-  .safe-box h4 {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
-  }
-
-  .safe-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-
-  .safe-box ul li {
-    font-size: 13px;
-    color: var(--text-muted);
-    padding-left: 20px;
-    position: relative;
-    line-height: 1.5;
-  }
-
-  .safe-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
-
-  #rules { background: var(--bg); }
-
-  .rules-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2px;
-  }
-
-  .rule-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 40px 32px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-
-  .rule-card:hover { border-color: rgba(200,255,0,0.4); }
-
-  .rule-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 96px;
-    line-height: 1;
-    color: rgba(200,255,0,0.06);
-    position: absolute;
-    top: -10px; right: -10px;
-  }
-
-  .rule-icon { font-size: 36px; margin-bottom: 20px; }
-  .rule-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin-bottom: 12px; color: var(--accent); }
-  .rule-text { font-size: 13px; line-height: 1.7; color: var(--text-muted); }
-
-  #quiz { background: var(--surface); }
-
-  .quiz-container { max-width: 720px; margin: 0 auto; }
-
-  .quiz-progress { display: flex; gap: 4px; margin-bottom: 40px; }
-
-  .progress-dot { flex: 1; height: 4px; background: var(--border); transition: background 0.3s; }
-  .progress-dot.done { background: var(--accent); }
-  .progress-dot.current { background: var(--accent); animation: blink 1s ease-in-out infinite; }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .quiz-question-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 16px; }
-  .quiz-question { font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1.2; margin-bottom: 32px; }
-
-  .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
-
-  .quiz-option {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 18px 24px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 14px;
-    color: var(--text);
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-family: 'Montserrat', sans-serif;
-  }
-
-  .quiz-option:hover:not(:disabled) { border-color: var(--accent); background: rgba(200,255,0,0.04); }
-  .quiz-option.correct { border-color: var(--accent); background: rgba(200,255,0,0.08); color: var(--accent); }
-  .quiz-option.wrong { border-color: var(--danger); background: rgba(255,34,34,0.08); color: var(--danger); }
-  .quiz-option:disabled { cursor: default; }
-
-  .option-letter {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    width: 28px; height: 28px;
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.2s;
-  }
-
-  .quiz-option.correct .option-letter { border-color: var(--accent); background: var(--accent); color: #0a0c0a; }
-  .quiz-option.wrong .option-letter { border-color: var(--danger); background: var(--danger); color: #fff; }
-
-  .quiz-feedback { padding: 20px 24px; margin-bottom: 24px; display: none; font-size: 14px; line-height: 1.6; }
-  .quiz-feedback.show { display: block; }
-  .quiz-feedback.correct-fb { background: rgba(200,255,0,0.06); border-left: 4px solid var(--accent); color: var(--text-muted); }
-  .quiz-feedback.wrong-fb { background: rgba(255,34,34,0.06); border-left: 4px solid var(--danger); color: var(--text-muted); }
-
-  .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
-  .quiz-score { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--accent); }
-
-  .quiz-result { text-align: center; padding: 48px 0; display: none; }
-  .quiz-result.show { display: block; }
-  .result-score { font-family: 'Bebas Neue', sans-serif; font-size: 96px; color: var(--accent); line-height: 1; }
-  .result-label { font-size: 16px; color: var(--text-muted); margin-top: 8px; margin-bottom: 32px; }
-
-  #map-section { background: var(--bg); }
-
-  .field-scene {
-    position: relative;
-    height: 420px;
-    background: linear-gradient(to bottom, #111811 0%, #1a251a 40%, #111811 100%);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  .field-ground {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 55%;
-    background: linear-gradient(to bottom, #1e2d1e 0%, #152015 100%);
-  }
-
-  .field-safe-path {
-    position: absolute;
-    bottom: 0;
-    width: 80px;
-    height: 100%;
-    background: rgba(200,255,0,0.04);
-    border-left: 2px dashed rgba(200,255,0,0.3);
-    border-right: 2px dashed rgba(200,255,0,0.3);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .path-label {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    color: var(--accent);
-    letter-spacing: 2px;
-    white-space: nowrap;
-  }
-
-  .field-item {
-    position: absolute;
-    cursor: pointer;
-    transition: transform 0.2s;
-    z-index: 2;
-  }
-
-  .field-item:hover { transform: scale(1.3); }
-  .field-item .item-icon { font-size: 28px; display: block; }
-
-  .item-tooltip {
-    position: absolute;
-    bottom: 130%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    padding: 10px 14px;
-    font-size: 12px;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.2s;
-    z-index: 10;
-    min-width: 160px;
-  }
-
-  .field-item:hover .item-tooltip { opacity: 1; }
-  .item-tooltip .tip-name { font-weight: 700; color: var(--danger); margin-bottom: 4px; font-size: 13px; }
-
-  .item-tooltip::after {
-    content: '';
-    position: absolute;
-    top: 100%; left: 50%;
-    transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: var(--border);
-  }
-
-  .map-legend { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
-
-  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
-  .legend-dot { width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
-
-  #emergency { background: #0d0000; border-top: 2px solid var(--danger); }
-
-  .emergency-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  .emergency-card {
-    background: rgba(255,34,34,0.05);
-    border: 1px solid rgba(255,34,34,0.2);
-    padding: 28px 24px;
-    transition: all 0.2s;
-  }
-
-  .emergency-card:hover { border-color: var(--danger); background: rgba(255,34,34,0.1); }
-  .emergency-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--danger); line-height: 1; margin-bottom: 4px; }
-  .emergency-service { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-  .emergency-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-
-  footer {
-    background: var(--surface2);
-    border-top: 1px solid var(--border);
-    padding: 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--accent); }
-  .footer-text { font-size: 12px; color: var(--text-muted); max-width: 400px; line-height: 1.6; }
-
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border); }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-  @media (max-width: 768px) {
-    header { padding: 16px 24px; }
-    nav { display: none; }
-    section { padding: 64px 24px; }
-    #hero { padding: 100px 24px 64px; }
-    .info-grid { grid-template-columns: 1fr; }
-    footer { padding: 32px 24px; flex-direction: column; }
-    .modal-body { padding: 24px; }
-    .modal-header { padding: 24px; }
-  }
+/* ============ ПАЛІТРА / БАЗА ============ */
+:root{
+  --paper:#F6F0E4; --paper2:#EFE7D6; --card:#FFFDF7; --white:#FFFFFF;
+  --ink:#212B36; --ink-soft:#5A6472; --line:#E3DAC6; --line2:#D6CBB2;
+  --amber:#F6A81C; --amber-deep:#C87406; --amber-soft:#FBEAC7;
+  --red:#D7263D; --red-deep:#A81B2E; --red-soft:#FBE4E8;
+  --green:#2F9E44; --green-deep:#22702F; --green-soft:#E2F3E5;
+  --blue:#1C7ED6; --blue-deep:#14599A; --blue-soft:#E1EEFB;
+  --magenta:#C2255C; --magenta-soft:#FAE1EB;
+  --violet:#6741D9; --violet-soft:#EBE5FA;
+  --scrim:rgba(24,30,38,.52);
+  --shadow:0 12px 34px rgba(64,48,12,.09);
+  --shadow-lg:0 24px 60px rgba(64,48,12,.16);
+  --r:18px; --nav-h:76px;
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--amber) var(--paper2);scrollbar-width:thin}
+html,body{overflow-x:clip}
+body{font-family:var(--body);font-size:16.5px;line-height:1.65;color:var(--ink);background:var(--paper)}
+::selection{background:var(--amber);color:var(--ink)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--amber),var(--amber-deep));border-radius:8px;border:3px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{scroll-margin-top:calc(var(--nav-h) + 18px);position:relative}
+.ic{width:22px;height:22px;flex:none}
+h1,h2,h3{font-family:var(--disp);line-height:1.14;letter-spacing:-.01em}
+.overline{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;margin-bottom:14px}
+.overline::before{content:"";width:26px;height:3px;border-radius:2px;background:currentColor}
+.sec-head h2{font-size:clamp(1.65rem,3.3vw,2.5rem);font-weight:700;margin-bottom:14px}
+.sec-head .lead{max-width:680px;color:var(--ink-soft);font-size:17px}
+.sec-head{margin-bottom:38px}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;border:2px solid transparent;font-weight:800;font-size:15.5px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s,border-color .18s;line-height:1.2}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),#E8940A);color:var(--ink);box-shadow:0 10px 24px rgba(216,138,10,.32)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(216,138,10,.4)}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red-deep));color:#fff;box-shadow:0 10px 24px rgba(215,38,61,.3)}
+.btn-red:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#fff;box-shadow:0 10px 24px rgba(47,158,68,.28)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--amber-deep);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-sm{padding:10px 16px;font-size:14px;border-radius:11px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1.5px solid}
+.chip-red{color:var(--red-deep);border-color:#F0B7C0;background:var(--red-soft)}
+.chip-orange{color:var(--amber-deep);border-color:#EFC98F;background:var(--amber-soft)}
+.chip-magenta{color:var(--magenta);border-color:#EFAFC7;background:var(--magenta-soft)}
+.chip-blue{color:var(--blue-deep);border-color:#AECDEC;background:var(--blue-soft)}
+.chip-green{color:var(--green-deep);border-color:#A9D8B2;background:var(--green-soft)}
+.chip-violet{color:var(--violet);border-color:#C8B9EE;background:var(--violet-soft)}
+.grain{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+#pageProgress{position:fixed;top:0;left:0;height:4px;width:0;z-index:1200;background:linear-gradient(90deg,var(--amber),var(--red),var(--magenta));border-radius:0 3px 3px 0}
+/* ============ НАВІГАЦІЯ ============ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);background:rgba(246,240,228,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+#nav.scrolled{box-shadow:0 10px 30px rgba(64,48,12,.1)}
+#nav::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,var(--ink) 12px 24px);opacity:0;transition:opacity .3s}
+#nav.scrolled::after{opacity:1}
+.nav-in{height:var(--nav-h);display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand-badge{width:42px;height:42px;flex:none}
+.brand b{font-family:var(--disp);font-weight:700;font-size:15px;display:block;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-link{position:relative;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 13px;border-radius:10px;color:var(--ink-soft);transition:color .2s,background .2s}
+.nav-link:hover{color:var(--ink);background:rgba(246,168,28,.14)}
+.nav-link::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:3px;border-radius:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-link.active{color:var(--ink)}
+.nav-link.active::after{transform:scaleX(1)}
+.nav-101{flex:none;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--red),var(--red-deep));color:#fff;font-family:var(--mono);font-weight:700;font-size:16px;padding:10px 18px;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px rgba(215,38,61,.32);transition:transform .18s}
+.nav-101:hover{transform:translateY(-2px)}
+.nav-101 .ic{width:18px;height:18px}
+#burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line2);background:var(--card);position:relative}
+#burger span{position:absolute;left:12px;right:12px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .3s,top .3s,opacity .3s}
+#burger span:nth-child(1){top:16px}#burger span:nth-child(2){top:22px}#burger span:nth-child(3){top:28px}
+#burger.open span:nth-child(1){top:22px;transform:rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){top:22px;transform:rotate(-45deg)}
+#menuScrim{position:fixed;inset:0;background:var(--scrim);z-index:990;opacity:0;pointer-events:none;transition:opacity .3s}
+#menuScrim.show{opacity:1;pointer-events:auto}
+#mobileMenu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:995;background:var(--card);border-bottom:3px solid var(--amber);padding:14px 24px 22px;transform:translateY(-112%);visibility:hidden;transition:transform .38s cubic-bezier(.3,.9,.3,1),visibility 0s .38s;max-height:calc(100vh - var(--nav-h));overflow:auto;box-shadow:var(--shadow-lg)}
+#mobileMenu.open{transform:translateY(0);visibility:visible;transition:transform .38s cubic-bezier(.3,.9,.3,1)}
+#mobileMenu a.mlink{display:flex;align-items:center;gap:12px;padding:13px 8px;text-decoration:none;font-weight:800;font-size:17px;border-bottom:1px dashed var(--line)}
+#mobileMenu a.mlink .num{font-family:var(--mono);font-size:11px;color:var(--amber-deep)}
+#mobileMenu .btn{width:100%;justify-content:center;margin-top:16px}
+#mobileMenu .mcollege{font-size:12px;color:var(--ink-soft);margin-top:14px;text-align:center}
+/* ============ HERO ============ */
+#top{padding:calc(var(--nav-h) + 56px) 0 70px;overflow:clip;background:
+ radial-gradient(720px 460px at 88% 8%,rgba(246,168,28,.22),transparent 62%),
+ radial-gradient(620px 440px at 4% 88%,rgba(28,126,214,.12),transparent 60%),
+ radial-gradient(520px 380px at 70% 96%,rgba(47,158,68,.12),transparent 60%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;position:relative;z-index:2}
+.hero-college{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line2);border-radius:99px;padding:8px 16px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:24px;box-shadow:var(--shadow)}
+.hero-college .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft);animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+.hero-title{font-size:clamp(2.5rem,6.2vw,4.4rem);font-weight:800;text-transform:uppercase;line-height:1.02;margin-bottom:22px}
+.hero-title .t2{background:linear-gradient(100deg,var(--amber-deep),var(--amber) 45%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(1rem,1.6vw,1.16rem);color:var(--ink-soft);max-width:540px;margin-bottom:28px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.slogan{display:flex;flex-wrap:wrap;gap:10px}
+.slogan a,.slogan span{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.05em;padding:9px 15px;border-radius:11px;border:2px solid;text-decoration:none;transition:transform .18s}
+.slogan a:hover,.slogan span:hover{transform:translateY(-3px)}
+.sl-red{color:var(--red-deep);border-color:var(--red);background:var(--red-soft)}
+.sl-orange{color:var(--amber-deep);border-color:var(--amber);background:var(--amber-soft)}
+.sl-blue{color:var(--blue-deep);border-color:var(--blue);background:var(--blue-soft)}
+.sl-green{color:#fff;border-color:var(--green-deep);background:linear-gradient(135deg,var(--green),var(--green-deep));box-shadow:0 8px 18px rgba(47,158,68,.3)}
+.hero-art{position:relative}
+.hero-art .scene{border-radius:26px;border:1.5px solid var(--line2);box-shadow:var(--shadow-lg);background:linear-gradient(180deg,#FDF6E7,#F3EBD8);overflow:hidden}
+.float-card{position:absolute;background:var(--card);border:1.5px solid var(--line2);border-radius:16px;box-shadow:var(--shadow-lg);padding:12px 16px;display:flex;align-items:center;gap:12px;animation:floaty 5.5s ease-in-out infinite alternate}
+.float-card .fc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.float-card b{font-family:var(--mono);font-size:16px;display:block;line-height:1.2}
+.float-card small{font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.fc1{top:-18px;right:-10px;animation-delay:.4s}
+.fc1 .fc-ic{background:var(--red-soft);color:var(--red)}
+.fc2{bottom:-16px;left:-12px}
+.fc2 .fc-ic{background:var(--blue-soft);color:var(--blue-deep)}
+@keyframes floaty{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+.hero-note{position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--red-deep);background:rgba(255,253,247,.9);border:1.5px dashed var(--red);padding:6px 12px;border-radius:9px}
+@keyframes pulseRing{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+.pulse-ring{transform-origin:center;transform-box:fill-box;animation:pulseRing 2.6s ease-out infinite}
+.pulse-ring.p2{animation-delay:1.3s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(26px)}}
+.cloud{animation:drift 14s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:19s;animation-delay:-6s}
+@keyframes seedFloat{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translate(34px,-46px);opacity:0}}
+.seed{animation:seedFloat 9s linear infinite}
+.seed.s2{animation-delay:-3s}.seed.s3{animation-delay:-6s}
+.ticker-zone{overflow:hidden;padding:26px 0;background:var(--paper)}
+.ticker{transform:rotate(-1.2deg) scale(1.03);background:var(--amber);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);box-shadow:0 14px 30px rgba(64,48,12,.14)}
+.ticker-track{display:flex;width:max-content;animation:marquee 26s linear infinite}
+.ticker-track span{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--ink);padding:12px 0;white-space:nowrap}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stats{padding:34px 0 8px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--sc,var(--amber))}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--sc,var(--amber-deep));line-height:1.1}
+.stat .l{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+/* ============ КАТАЛОГ ============ */
+#types{padding:92px 0;background:
+ radial-gradient(640px 420px at 96% 0%,rgba(215,38,61,.08),transparent 60%),
+ linear-gradient(180deg,var(--paper),#FBF7EE)}
+#types .overline{color:var(--red-deep)}
+.types-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:26px}
+.search-box{position:relative;flex:1;min-width:230px;max-width:340px}
+.search-box .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-soft)}
+#typesSearch{width:100%;padding:12px 14px 12px 42px;border-radius:13px;border:1.5px solid var(--line2);background:var(--card);font:600 14.5px var(--body);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#typesSearch:focus{outline:none;border-color:var(--amber-deep);box-shadow:0 0 0 4px rgba(246,168,28,.22)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--line2);background:var(--card);border-radius:99px;padding:9px 16px;font-weight:800;font-size:13.5px;color:var(--ink-soft);transition:all .2s}
+.pill:hover{border-color:var(--amber-deep);color:var(--ink)}
+.pill.active{background:var(--ink);border-color:var(--ink);color:var(--amber);box-shadow:0 8px 18px rgba(33,43,54,.24)}
+#typesCount{margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft)}
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{display:block;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s,border-color .22s;padding:0;animation:popIn .45s cubic-bezier(.25,.9,.3,1.2) both;animation-delay:var(--d,0ms)}
+@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.tcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--tc,var(--amber))}
+.tcard .art{height:158px;display:grid;place-items:center;border-bottom:1.5px solid var(--line);position:relative;overflow:hidden}
+.tcard .art svg{width:100%;height:100%;transition:transform .35s ease}
+.tcard:hover .art svg{transform:scale(1.06)}
+.tcard .art .chip{position:absolute;top:10px;left:10px}
+.tcard .body{padding:16px 18px 18px;display:block}
+.tcard h3{font-size:16.5px;font-weight:700;margin-bottom:6px;display:block}
+.tcard .sub{font-size:13.8px;color:var(--ink-soft);display:block;min-height:44px}
+.tcard .more{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-weight:800;font-size:13.5px;color:var(--tc,var(--amber-deep))}
+.tcard .more .ic{width:16px;height:16px;transition:transform .2s}
+.tcard:hover .more .ic{transform:translateX(4px)}
+.art-red{background:linear-gradient(160deg,#FDF1F0,#F9E4E4)}
+.art-orange{background:linear-gradient(160deg,#FDF4E3,#F8E9CC)}
+.art-magenta{background:linear-gradient(160deg,#FCF0F5,#F7E2EC)}
+.art-blue{background:linear-gradient(160deg,#EFF6FC,#E2EEF9)}
+.tc-red{--tc:var(--red)}.tc-orange{--tc:var(--amber-deep)}.tc-magenta{--tc:var(--magenta)}.tc-blue{--tc:var(--blue-deep)}
+#typesEmpty{display:none;text-align:center;padding:60px 20px;background:var(--card);border:2px dashed var(--line2);border-radius:20px}
+#typesEmpty.show{display:block}
+#typesEmpty p{color:var(--ink-soft);margin:10px 0 18px}
+#modal{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:22px}
+#modal.open{display:flex}
+#modal .scrim{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#modalPanel{position:relative;background:var(--card);border-radius:24px;border:1.5px solid var(--line2);max-width:760px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 40px 100px rgba(20,16,6,.4);animation:modalIn .35s cubic-bezier(.25,.9,.3,1.1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.modal-top{position:sticky;top:0;z-index:5;background:var(--card);display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1.5px solid var(--line)}
+.modal-top h3{font-size:18px;flex:1}
+.mnav{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line2);background:var(--white);display:grid;place-items:center;transition:all .2s;flex:none}
+.mnav:hover{border-color:var(--amber-deep);background:var(--amber-soft)}
+#modalClose{border-color:#F0B7C0;color:var(--red)}
+#modalClose:hover{background:var(--red-soft);border-color:var(--red)}
+.modal-body{padding:22px}
+.modal-art{border-radius:16px;border:1.5px solid var(--line);height:220px;display:grid;place-items:center;margin-bottom:20px;overflow:hidden}
+.modal-art svg{width:100%;height:100%}
+.mfact{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.mfact:last-of-type{border-bottom:none}
+.mfact .mf-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+.mfact b{display:block;font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.mfact p{font-size:15px;color:var(--ink-soft)}
+.modal-rule{margin-top:18px;border-radius:14px;padding:14px 18px;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-weight:700;font-size:13px}
+.modal-rule .hz{width:34px;height:26px;border-radius:6px;background:repeating-linear-gradient(-45deg,var(--amber) 0 7px,var(--ink) 7px 14px);border:1.5px solid var(--amber);flex:none}
+.modal-rule a{color:var(--amber);margin-left:auto;font-weight:700}
+/* ============ ПРАВИЛА ============ */
+#rules{padding:92px 0;background:
+ radial-gradient(600px 420px at 0% 12%,rgba(47,158,68,.1),transparent 60%),
+ linear-gradient(180deg,#FBF7EE,var(--paper))}
+#rules .overline{color:var(--green-deep)}
+.rules-grid{display:grid;grid-template-columns:380px 1fr;gap:36px;align-items:start}
+.rules-side{position:sticky;top:calc(var(--nav-h) + 24px)}
+.rules-side .sec-head{margin-bottom:22px}
+.tri-ne{display:flex;flex-direction:column;gap:8px;margin:20px 0}
+.tri-ne span{font-family:var(--disp);font-weight:700;font-size:15px;padding:11px 16px;border-radius:12px;border-left:6px solid;background:var(--card);box-shadow:var(--shadow)}
+.tri-ne .n1{border-color:var(--red);color:var(--red-deep)}
+.tri-ne .n2{border-color:var(--amber);color:var(--amber-deep)}
+.tri-ne .n3{border-color:var(--blue);color:var(--blue-deep)}
+.progress-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.progress-card .pt{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14px;margin-bottom:10px}
+.progress-card .pt b{font-family:var(--mono);color:var(--green-deep)}
+.pbar{height:12px;border-radius:8px;background:var(--paper2);overflow:hidden;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--green),#7CC98A);transition:width .5s cubic-bezier(.3,.9,.3,1)}
+#rulesStatus{font-size:13.5px;color:var(--ink-soft);margin-top:10px}
+#rulesQuizCta{display:none;margin-top:14px;width:100%;justify-content:center}
+#rulesQuizCta.show{display:inline-flex;animation:popIn .4s both}
+.rules-pills{margin-bottom:18px}
+.rule{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .25s,transform .2s;animation:popIn .4s both;animation-delay:var(--d,0ms)}
+.rule:hover{transform:translateX(4px)}
+.rule .r-ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center}
+.rule.never .r-ic{background:var(--red-soft);color:var(--red)}
+.rule.always .r-ic{background:var(--green-soft);color:var(--green-deep)}
+.rule h3{font-size:15.5px;font-family:var(--body);font-weight:800;margin-bottom:4px}
+.rule h3 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:3px 8px;border-radius:6px;margin-right:8px;vertical-align:2px}
+.rule.never h3 .tag{background:var(--red);color:#fff}
+.rule.always h3 .tag{background:var(--green);color:#fff}
+.rule p{font-size:14.2px;color:var(--ink-soft)}
+.rule-learn{border:1.5px solid var(--line2);background:var(--white);border-radius:11px;padding:9px 13px;font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft);transition:all .2s;white-space:nowrap}
+.rule-learn .ic{width:15px;height:15px}
+.rule-learn:hover{border-color:var(--green);color:var(--green-deep)}
+.rule-learn.on{background:var(--green);border-color:var(--green-deep);color:#fff;box-shadow:0 6px 14px rgba(47,158,68,.3)}
+.rule.learned{border-color:#A9D8B2;background:linear-gradient(180deg,var(--card),#F4FAF4)}
+/* ============ АЛГОРИТМ ============ */
+#algorithm{padding:92px 0;background:
+ radial-gradient(680px 460px at 100% 20%,rgba(28,126,214,.1),transparent 60%),
+ radial-gradient(520px 380px at 0% 100%,rgba(246,168,28,.12),transparent 60%),
+ linear-gradient(180deg,var(--paper),#F3F1E9)}
+#algorithm .overline{color:var(--blue-deep)}
+.algo-rail{display:flex;align-items:flex-start;gap:0;margin:8px 0 26px;position:relative}
+.rail-node{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;padding:0 4px}
+.rail-node::before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:3px;background:var(--line2);z-index:0}
+.rail-node:first-child::before{display:none}
+.rail-node.done::before,.rail-node.active::before{background:var(--amber)}
+.rail-node .rn{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--line2);background:var(--card);display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--ink-soft);position:relative;z-index:1;transition:all .3s}
+.rail-node .rl{font-size:11.5px;font-weight:800;color:var(--ink-soft);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;transition:color .3s}
+.rail-node:hover .rn{border-color:var(--amber-deep);transform:scale(1.08)}
+.rail-node.active .rn{background:var(--amber);border-color:var(--amber-deep);color:var(--ink);box-shadow:0 0 0 6px rgba(246,168,28,.25);transform:scale(1.1)}
+.rail-node.active .rl{color:var(--ink)}
+.rail-node.done .rn{background:var(--green);border-color:var(--green-deep);color:#fff}
+.algo-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:stretch}
+.map-wrap{position:relative;border-radius:22px;border:1.5px solid var(--line2);background:linear-gradient(170deg,#F4F6EC,#EDF0E2);box-shadow:var(--shadow-lg);overflow:hidden;outline-offset:4px}
+.map-wrap svg{width:100%;height:100%}
+.map-dist{position:absolute;top:14px;left:14px;font-family:var(--mono);font-weight:700;font-size:12px;padding:8px 13px;border-radius:10px;border:2px solid;transition:all .4s;background:var(--card)}
+.map-dist.d-red{color:var(--red-deep);border-color:var(--red);background:var(--red-soft)}
+.map-dist.d-amber{color:var(--amber-deep);border-color:var(--amber);background:var(--amber-soft)}
+.map-dist.d-green{color:var(--green-deep);border-color:var(--green);background:var(--green-soft)}
+.map-done{position:absolute;top:14px;right:14px;font-family:var(--mono);font-weight:700;font-size:11.5px;color:#fff;background:linear-gradient(135deg,var(--green),var(--green-deep));padding:8px 13px;border-radius:10px;opacity:0;transform:translateY(-8px);transition:all .5s;box-shadow:0 8px 18px rgba(47,158,68,.35)}
+.map-wrap.done .map-done{opacity:1;transform:none}
+.map-wrap.done{border-color:var(--green)}
+.map-hint{position:absolute;bottom:12px;right:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-soft);background:rgba(255,253,247,.85);padding:5px 10px;border-radius:8px;border:1px solid var(--line)}
+.feat{opacity:0;transition:opacity .55s ease}
+.feat.on{opacity:1}
+#walker{transform:translate(312px,236px);transition:transform 1.15s cubic-bezier(.3,.85,.25,1)}
+@keyframes ringPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.dring{transform-origin:center;transform-box:fill-box;animation:ringPulse 2.4s ease-out infinite}
+.dring.d2{animation-delay:1.2s}
+@keyframes phonePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.phone-badge{transform-origin:center;transform-box:fill-box;animation:phonePulse 1.4s ease-in-out infinite}
+@keyframes shoutWave{0%{opacity:0;transform:translateX(0)}30%{opacity:1}100%{opacity:0;transform:translateX(10px)}}
+.shout path{animation:shoutWave 1.6s ease-out infinite}
+.shout path:nth-child(2){animation-delay:.25s}
+.shout path:nth-child(3){animation-delay:.5s}
+.step-card{background:var(--card);border:1.5px solid var(--line2);border-radius:22px;box-shadow:var(--shadow-lg);padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.step-card::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,var(--ink) 12px 24px)}
+.step-kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--blue-deep);margin:8px 0 12px}
+#stepTitle{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;margin-bottom:12px}
+#stepText{color:var(--ink-soft);font-size:16px;margin-bottom:18px}
+.step-tip{display:flex;gap:12px;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;border:1.5px solid;margin-bottom:22px}
+.step-tip .ic{width:20px;height:20px;margin-top:2px}
+.tip-info{background:var(--blue-soft);border-color:#AECDEC;color:var(--blue-deep)}
+.tip-warning{background:var(--amber-soft);border-color:#EFC98F;color:var(--amber-deep)}
+.tip-danger{background:var(--red-soft);border-color:#F0B7C0;color:var(--red-deep)}
+.tip-success{background:var(--green-soft);border-color:#A9D8B2;color:var(--green-deep)}
+.step-body.swap{animation:stepSwap .4s ease}
+@keyframes stepSwap{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.step-nav{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.step-nav .btn{flex:1;justify-content:center;min-width:130px}
+#btnPrev[disabled]{opacity:.4;pointer-events:none}
+#btnReset{background:none;border:none;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;padding:8px}
+#btnReset:hover{color:var(--red)}
+#btnReset .ic{width:15px;height:15px}
+.algo-done{display:none;text-align:center;padding:14px 0 4px;animation:popIn .5s both}
+.algo-done.show{display:block}
+.algo-done .big-check{width:84px;height:84px;margin:6px auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-deep));display:grid;place-items:center;color:#fff;box-shadow:0 16px 36px rgba(47,158,68,.4)}
+.algo-done .big-check .ic{width:42px;height:42px}
+.algo-done h3{font-size:22px;margin-bottom:10px}
+.algo-done p{color:var(--ink-soft);margin-bottom:20px}
+.algo-done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.algo-tel{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.algo-tel a{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--card);border:1.5px solid var(--line2);border-radius:14px;padding:13px 18px;font-weight:800;transition:all .2s;box-shadow:var(--shadow)}
+.algo-tel a:hover{transform:translateY(-3px);border-color:var(--red)}
+.algo-tel b{font-family:var(--mono);font-size:20px;color:var(--red)}
+.algo-tel small{display:block;font-size:12px;color:var(--ink-soft);font-weight:600}
+/* ============ МІФИ ============ */
+#myths{padding:92px 0;background:
+ radial-gradient(600px 400px at 8% 0%,rgba(194,37,92,.08),transparent 60%),
+ linear-gradient(180deg,#F3F1E9,var(--paper))}
+#myths .overline{color:var(--magenta)}
+.myths-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.myth{display:block;width:100%;background:none;border:none;padding:0;perspective:1300px;height:310px;text-align:left;-webkit-tap-highlight-color:transparent}
+.myth-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.8,.3,1)}
+.myth.flip .myth-in{transform:rotateY(180deg)}
+.myth-face{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:20px;border:1.5px solid;box-shadow:var(--shadow);overflow:hidden}
+.myth-front{background:linear-gradient(165deg,#FDF3F5,#F9E3EA);border-color:#EFAFC7}
+.myth-back{background:linear-gradient(165deg,#F1FAF2,#E2F3E5);border-color:#A9D8B2;transform:rotateY(180deg)}
+.myth-face .chip{align-self:flex-start;margin-bottom:12px}
+.myth-face p{font-size:14.5px;font-weight:600;line-height:1.5}
+.myth-front p{color:#7C2440}
+.myth-back p{color:#1E4D28}
+.myth-hint{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta);display:flex;align-items:center;gap:7px}
+.myth-back .myth-hint{color:var(--green-deep)}
+.myth-hint .ic{width:15px;height:15px}
+.myth:hover .myth-in{transform:rotateY(8deg)}
+.myth.flip:hover .myth-in{transform:rotateY(172deg)}
+.myth:active .myth-in{transition-duration:.3s}
+/* ============ ТЕСТ ============ */
+#quiz{padding:92px 0;background:
+ radial-gradient(640px 440px at 100% 100%,rgba(103,65,217,.1),transparent 60%),
+ radial-gradient(500px 360px at 0% 0%,rgba(246,168,28,.14),transparent 60%),
+ linear-gradient(180deg,var(--paper),#F5F0E6)}
+#quiz .overline{color:var(--violet)}
+.quiz-shell{max-width:820px;margin:0 auto;background:var(--card);border:1.5px solid var(--line2);border-radius:26px;box-shadow:var(--shadow-lg);overflow:hidden}
+.quiz-top{height:8px;background:repeating-linear-gradient(-45deg,var(--violet) 0 12px,var(--amber) 12px 24px)}
+#quizBox{padding:34px}
+.quiz-intro{text-align:center}
+.quiz-intro .qi-badge{width:86px;height:86px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(140deg,var(--violet),#8B5CF6);display:grid;place-items:center;color:#fff;box-shadow:0 16px 36px rgba(103,65,217,.35);transform:rotate(-4deg)}
+.quiz-intro .qi-badge .ic{width:42px;height:42px}
+.quiz-intro h3{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:12px}
+.quiz-intro p{color:var(--ink-soft);max-width:520px;margin:0 auto 8px}
+.quiz-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}
+.quiz-best{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--violet);margin-bottom:22px}
+.q-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.q-count{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--ink-soft)}
+.q-segs{display:flex;gap:5px;flex:1;min-width:140px}
+.q-segs i{flex:1;height:7px;border-radius:4px;background:var(--paper2);border:1px solid var(--line);transition:background .3s}
+.q-segs i.done{background:var(--violet);border-color:var(--violet)}
+.q-segs i.cur{background:var(--amber);border-color:var(--amber-deep)}
+.q-text{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:800;font-family:var(--body);line-height:1.4;margin-bottom:20px}
+.q-opts{display:flex;flex-direction:column;gap:11px}
+.q-opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--white);border:2px solid var(--line);border-radius:14px;padding:15px 17px;font-weight:700;font-size:15px;transition:all .2s;animation:popIn .35s both;animation-delay:var(--d,0ms)}
+.q-opt .key{width:32px;height:32px;border-radius:9px;background:var(--paper2);border:1.5px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;flex:none;transition:all .2s}
+.q-opt:not([disabled]):hover{border-color:var(--violet);transform:translateX(5px);box-shadow:var(--shadow)}
+.q-opt:not([disabled]):hover .key{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+.q-opt[disabled]{cursor:default;opacity:.75}
+.q-opt.right{border-color:var(--green);background:var(--green-soft);opacity:1}
+.q-opt.right .key{background:var(--green);border-color:var(--green-deep);color:#fff}
+.q-opt.wrong{border-color:var(--red);background:var(--red-soft);opacity:1;animation:shake .4s}
+.q-opt.wrong .key{background:var(--red);border-color:var(--red-deep);color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.q-why{display:none;margin-top:18px;border-radius:14px;padding:15px 17px;font-size:14.5px;font-weight:600;border:1.5px solid;animation:popIn .35s both}
+.q-why.show{display:flex;gap:12px}
+.q-why .ic{flex:none;margin-top:2px}
+.q-why.good{background:var(--green-soft);border-color:#A9D8B2;color:var(--green-deep)}
+.q-why.bad{background:var(--red-soft);border-color:#F0B7C0;color:var(--red-deep)}
+.q-next{display:none;margin-top:20px;width:100%;justify-content:center}
+.q-next.show{display:inline-flex}
+.quiz-end{text-align:center}
+.score-ring{position:relative;width:150px;height:150px;margin:4px auto 18px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .bgc{stroke:var(--paper2)}
+.score-ring .fgc{stroke:var(--violet);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1)}
+.score-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:30px}
+.quiz-end h3{font-size:clamp(1.3rem,2.6vw,1.65rem);margin-bottom:10px}
+.quiz-end .verdict{color:var(--ink-soft);max-width:520px;margin:0 auto 18px}
+.q-dots{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.q-dots i{width:16px;height:16px;border-radius:50%;border:2px solid}
+.q-dots i.ok{background:var(--green);border-color:var(--green-deep)}
+.q-dots i.no{background:var(--red);border-color:var(--red-deep)}
+.quiz-end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.new-record{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:12px;color:var(--amber-deep);background:var(--amber-soft);border:1.5px solid var(--amber);padding:7px 14px;border-radius:99px;margin-bottom:16px;animation:popIn .5s both}
+/* ============ КОНТАКТИ ============ */
+#contacts{padding:92px 0 100px;background:
+ radial-gradient(640px 420px at 0% 30%,rgba(215,38,61,.07),transparent 60%),
+ linear-gradient(180deg,#F5F0E6,var(--paper))}
+#contacts .overline{color:var(--red-deep)}
+.tel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.tel-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden;display:block}
+.tel-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--tc)}
+.tel-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--tc)}
+.tel-card .t-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 12%,white);color:var(--tc);margin-bottom:14px}
+.tel-card .num{font-family:var(--mono);font-weight:700;font-size:38px;color:var(--tc);line-height:1;display:block}
+.tel-card b{display:block;font-size:15.5px;margin:8px 0 4px}
+.tel-card small{font-size:13px;color:var(--ink-soft);line-height:1.5;display:block}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.ccard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.ccard h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:11px}
+.ccard h3 .cc-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.script-list{list-style:none;margin-bottom:16px}
+.script-list li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.script-list li:last-child{border:none}
+.script-list .k{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--blue-deep);background:var(--blue-soft);border-radius:7px;padding:3px 9px;height:fit-content;flex:none;margin-top:2px}
+.script-quote{background:var(--paper);border:1.5px dashed var(--line2);border-radius:14px;padding:16px;font-size:14px;color:var(--ink-soft);font-style:italic;margin-bottom:16px}
+.med-list{list-style:none}
+.med-list li{display:flex;gap:12px;padding:9px 0;font-size:14.5px;border-bottom:1px dashed var(--line)}
+.med-list li:last-child{border:none}
+.med-list .ic{width:19px;height:19px;color:var(--green-deep);flex:none;margin-top:3px}
+.pamyatka{margin-top:20px;background:linear-gradient(140deg,var(--ink),#2E3B4A);border-radius:20px;padding:26px;color:var(--paper);display:flex;gap:20px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.pamyatka::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,transparent 12px 24px)}
+.pamyatka .p-ic{width:56px;height:56px;border-radius:16px;background:rgba(246,168,28,.16);border:1.5px solid var(--amber);display:grid;place-items:center;color:var(--amber);flex:none}
+.pamyatka h3{font-size:17px;margin-bottom:4px}
+.pamyatka p{font-size:13.5px;color:#B9C2CE;max-width:420px}
+.pamyatka .row{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.pamyatka .btn-ghost{background:transparent;color:var(--paper);border-color:#4A5A6E}
+.pamyatka .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+/* ============ ФУТЕР ============ */
+footer{background:var(--paper2);border-top:1.5px solid var(--line2);position:relative;overflow:hidden}
+footer .hazard{height:7px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;padding:52px 0 34px;position:relative;z-index:2}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.foot-brand b{font-family:var(--disp);font-size:16px}
+.foot-college{font-size:14px;font-weight:700;line-height:1.55;margin-bottom:12px}
+.foot-note{font-size:13px;color:var(--ink-soft);max-width:380px}
+.foot-h{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-deep);margin-bottom:14px}
+.foot-links{list-style:none}
+.foot-links a{display:inline-block;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--ink-soft);padding:5px 0;transition:color .2s,transform .2s}
+.foot-links a:hover{color:var(--ink);transform:translateX(4px)}
+.foot-tel{list-style:none}
+.foot-tel li{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:14px;color:var(--ink-soft)}
+.foot-tel b{font-family:var(--mono);color:var(--red);font-size:16px}
+.foot-bottom{border-top:1px dashed var(--line2);padding:20px 0 26px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);position:relative;z-index:2}
+.foot-wm{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-family:var(--disp);font-weight:800;font-size:clamp(60px,11vw,150px);white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px var(--line2);opacity:.55;pointer-events:none;letter-spacing:.02em}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:950;width:52px;height:52px;border-radius:16px;border:2px solid var(--amber-deep);background:linear-gradient(135deg,var(--amber),#E8940A);color:var(--ink);display:grid;place-items:center;box-shadow:0 14px 30px rgba(216,138,10,.4);opacity:0;transform:translateY(18px);pointer-events:none;transition:all .35s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1300;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:11px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;padding:13px 20px;border-radius:14px;border:1.5px solid var(--amber);box-shadow:0 20px 44px rgba(20,16,6,.4);animation:toastIn .35s cubic-bezier(.3,.9,.3,1.2)}
+.toast .ic{color:var(--amber);width:19px;height:19px}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px) scale(.94)}}
+[data-rev]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.25,.8,.3,1);transition-delay:var(--d,0ms)}
+[data-rev].vis{opacity:1;transform:none}
+.rise{opacity:0;animation:riseIn .8s cubic-bezier(.25,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.noscript{background:var(--red);color:#fff;text-align:center;padding:14px;font-weight:700}
+#printSheet{display:none}
+@media print{
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block!important;font-family:Georgia,serif;color:#000;padding:10mm}
+  #printSheet h1{font-size:24pt;margin-bottom:4pt}
+  #printSheet .ps-college{font-size:10pt;margin-bottom:14pt}
+  #printSheet .ps-ne{font-size:15pt;font-weight:bold;border:2.5pt solid #000;padding:8pt;text-align:center;margin-bottom:14pt;letter-spacing:.04em}
+  #printSheet h2{font-size:13pt;margin:12pt 0 6pt;border-bottom:1.5pt solid #000;padding-bottom:3pt}
+  #printSheet ol,#printSheet ul{margin-left:18pt;font-size:10.5pt;line-height:1.55}
+  #printSheet li{margin-bottom:4pt}
+  #printSheet .ps-tel{font-size:13pt;font-weight:bold;margin-top:10pt}
+  #printSheet .ps-foot{font-size:9pt;margin-top:14pt;border-top:1pt solid #000;padding-top:6pt}
+  @page{margin:12mm}
+}
+/* ============ АДАПТИВ ============ */
+@media (max-width:1080px){
+  .nav-links{display:none}
+  #burger{display:block}
+  .nav-101{margin-left:auto}
+  #burger{margin-left:0}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .hero-art{max-width:560px;margin:0 auto;width:100%}
+  .types-grid{grid-template-columns:repeat(2,1fr)}
+  .rules-grid{grid-template-columns:1fr}
+  .rules-side{position:static}
+  .myths-grid{grid-template-columns:repeat(2,1fr)}
+  .algo-grid{grid-template-columns:1fr}
+  .map-wrap{min-height:340px}
+  .tel-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  .types-grid{grid-template-columns:1fr}
+  .myths-grid{grid-template-columns:1fr}
+  .myth{height:280px}
+  .tel-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .tel-card{padding:16px}
+  .tel-card .num{font-size:30px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .rule{grid-template-columns:40px 1fr;gap:12px}
+  .rule .r-ic{width:40px;height:40px}
+  .rule-learn{grid-column:2}
+  .rail-node .rl{display:none}
+  .step-card{padding:22px 18px}
+  #quizBox{padding:24px 18px}
+  .fc1{right:2px;top:-14px}
+  .fc2{left:2px;bottom:-14px}
+  .float-card{padding:9px 12px}
+  .float-card b{font-size:13.5px}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .pamyatka .row{margin-left:0;width:100%}
+  .pamyatka .row .btn{flex:1;justify-content:center}
+  #typesCount{width:100%;margin-left:0}
+  .hero-cta .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .ticker-track{animation:none}
+  [data-rev]{opacity:1;transform:none}
+  .rise{opacity:1;animation:none}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">МІН<span>!</span>НА БЕЗПЕКА</div>
-  <nav>
-    <a onclick="scrollToSection('#catalog')">Типи Мін</a>
-    <a onclick="scrollToSection('#rules')">Правила</a>
-    <a onclick="scrollToSection('#quiz')">Тест</a>
-    <a onclick="scrollToSection('#map-section')">Розпізнавання</a>
-    <a onclick="scrollToSection('#emergency')">Екстрені Служби</a>
-  </nav>
-</header>
+<div id="pageProgress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<noscript><div class="noscript">Для інтерактивних розділів посібника увімкніть JavaScript. Екстрені номери: 101 — ДСНС, 102 — поліція.</div></noscript>
 
-<section id="hero">
-  <div class="hero-grid"></div>
-  <div class="danger-strip"></div>
-  <div class="hero-tag">// НАВЧАЛЬНО-ІНФОРМАЦІЙНИЙ ПОРТАЛ</div>
-  <div class="hero-title">
-    <div class="line1">МІННА</div>
-    <div class="line2">БЕЗПЕКА</div>
-    <div class="line3">УКРАЇНИ</div>
+<!-- ================= НАВІГАЦІЯ ================= -->
+<header id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Мінна безпека — на початок">
+      <svg class="brand-badge" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4 44 40 H4 Z" fill="#F6A81C" stroke="#212B36" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="22" y="16" width="4" height="12" rx="2" fill="#212B36"/>
+        <circle cx="24" cy="33.5" r="2.6" fill="#212B36"/>
+      </svg>
+      <span><b>Мінна безпека</b><small>інтерактивний посібник</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Розділи посібника">
+      <a class="nav-link" data-sec="types" href="#types">Види загроз</a>
+      <a class="nav-link" data-sec="rules" href="#rules">Правила</a>
+      <a class="nav-link" data-sec="algorithm" href="#algorithm">Алгоритм дій</a>
+      <a class="nav-link" data-sec="myths" href="#myths">Міфи</a>
+      <a class="nav-link" data-sec="quiz" href="#quiz">Тест</a>
+      <a class="nav-link" data-sec="contacts" href="#contacts">Контакти</a>
+    </nav>
+    <a class="nav-101" href="tel:101" aria-label="Подзвонити 101 — ДСНС">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+      101
+    </a>
+    <button id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
-  <p class="hero-desc">
-    Навчальний ресурс про вибухонебезпечні предмети, міни та пастки.
-    <strong>Ніколи не торкайтеся незнайомих предметів.</strong>
-    Знання рятує життя — вивчіть правила безпеки сьогодні.
-  </p>
-  <div class="hero-ctas">
-    <button class="btn-primary" onclick="scrollToSection('#catalog')">ВИВЧИТИ ТИПИ МІН</button>
-    <button class="btn-secondary" onclick="scrollToSection('#rules')">ПРАВИЛА БЕЗПЕКИ</button>
-  </div>
-  <div class="hero-stats">
-    <div class="stat-item"><div class="num">67+</div><div class="label">Типів мін у світі</div></div>
-    <div class="stat-item"><div class="num">30%</div><div class="label">Території України під загрозою</div></div>
-    <div class="stat-item"><div class="num">100р.</div><div class="label">Термін небезпечності мін</div></div>
+</header>
+<div id="menuScrim"></div>
+<nav id="mobileMenu" aria-label="Мобільне меню">
+  <a class="mlink" href="#types"><span class="num">01</span> Види загроз</a>
+  <a class="mlink" href="#rules"><span class="num">02</span> Правила поведінки</a>
+  <a class="mlink" href="#algorithm"><span class="num">03</span> Алгоритм дій</a>
+  <a class="mlink" href="#myths"><span class="num">04</span> Міфи та факти</a>
+  <a class="mlink" href="#quiz"><span class="num">05</span> Перевір себе</a>
+  <a class="mlink" href="#contacts"><span class="num">06</span> Контакти та пам’ятка</a>
+  <a class="btn btn-red" href="tel:101">📞 101 — ДСНС · цілодобово</a>
+  <p class="mcollege">КЗ СОР «Шосткинський фаховий медичний коледж»</p>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-college rise" style="--d:.05s"><span class="dot"></span>КЗ СОР «Шосткинський фаховий медичний коледж» · навчальний посібник</span>
+      <h1 class="hero-title rise" style="--d:.15s">Мінна<br><span class="t2">безпека</span></h1>
+      <p class="hero-sub rise" style="--d:.28s">Види вибухонебезпечних предметів, правила безпечної поведінки та чіткий алгоритм дій у разі їх виявлення.</p>
+      <div class="hero-cta rise" style="--d:.4s">
+        <a class="btn btn-amber" href="#algorithm">Вивчити алгоритм дій
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost" href="#quiz">Пройти тест знань</a>
+      </div>
+      <div class="slogan rise" style="--d:.52s" aria-label="Головне правило ДСНС">
+        <span class="sl-red">✋ НЕ ПІДХОДЬ</span>
+        <span class="sl-orange">🚫 НЕ ЧІПАЙ</span>
+        <span class="sl-blue">🧘 НЕ ПАНІКУЙ</span>
+        <a class="sl-green" href="tel:101">📞 ТЕЛЕФОНУЙ 101</a>
+      </div>
+    </div>
+    <div class="hero-art rise" style="--d:.35s">
+      <div class="scene" data-plx="0.05">
+        <svg viewBox="0 0 560 470" role="img" aria-label="Поле з попереджувальним знаком «Міни» та небезпечним предметом">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FDF3DC"/><stop offset="1" stop-color="#F6EDD8"/>
+            </linearGradient>
+            <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#CFE3B4"/><stop offset="1" stop-color="#B9D49A"/>
+            </linearGradient>
+            <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#A9C98B"/><stop offset="1" stop-color="#8FB573"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="470" fill="url(#sky)"/>
+          <circle cx="452" cy="86" r="44" fill="#F6A81C" opacity=".85"/>
+          <circle cx="452" cy="86" r="60" fill="#F6A81C" opacity=".18"/>
+          <g class="cloud" fill="#FFFFFF" opacity=".85">
+            <ellipse cx="130" cy="80" rx="52" ry="16"/><ellipse cx="168" cy="70" rx="34" ry="13"/>
+          </g>
+          <g class="cloud c2" fill="#FFFFFF" opacity=".7">
+            <ellipse cx="330" cy="130" rx="44" ry="13"/><ellipse cx="362" cy="122" rx="26" ry="10"/>
+          </g>
+          <path d="M0 268 Q140 210 300 252 T560 236 V470 H0 Z" fill="url(#hillA)"/>
+          <path d="M0 320 Q180 276 340 312 T560 300 V470 H0 Z" fill="url(#hillB)"/>
+          <g stroke="#7FA65A" stroke-width="2.5" stroke-linecap="round" opacity=".8">
+            <path d="M60 420 q3 -16 -1 -24 M70 422 q-4 -12 -2 -22 M80 420 q4 -14 1 -20"/>
+            <path d="M480 400 q3 -16 -1 -24 M492 402 q-4 -12 -2 -22"/>
+            <path d="M250 440 q3 -14 0 -22 M262 442 q-4 -12 -1 -20"/>
+            <path d="M150 380 q3 -12 0 -18 M330 396 q-3 -12 -1 -18"/>
+          </g>
+          <g>
+            <rect x="168" y="238" width="12" height="160" rx="4" fill="#6B5B41"/>
+            <path d="M174 128 L262 268 H86 Z" fill="#FFFDF7" stroke="#D7263D" stroke-width="14" stroke-linejoin="round"/>
+            <g transform="translate(174 216)">
+              <circle r="17" fill="#212B36"/>
+              <g stroke="#212B36" stroke-width="5" stroke-linecap="round">
+                <path d="M0 -26 V-33 M0 26 V33 M-26 0 H-33 M26 0 H33 M-19 -19 L-24 -24 M19 -19 L24 -24 M-19 19 L-24 24 M19 19 L24 24"/>
+              </g>
+              <circle cx="-5" cy="-5" r="4.5" fill="#FFFDF7"/>
+            </g>
+            <rect x="112" y="286" width="124" height="34" rx="7" fill="#FFFDF7" stroke="#D7263D" stroke-width="4"/>
+            <text x="174" y="309" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="#D7263D">МІНИ!</text>
+          </g>
+          <g>
+            <circle class="pulse-ring" cx="404" cy="356" r="46" fill="none" stroke="#D7263D" stroke-width="3"/>
+            <circle class="pulse-ring p2" cx="404" cy="356" r="46" fill="none" stroke="#D7263D" stroke-width="3"/>
+            <circle cx="404" cy="356" r="52" fill="none" stroke="#D7263D" stroke-width="2.5" stroke-dasharray="7 7"/>
+            <ellipse cx="404" cy="368" rx="34" ry="9" fill="#6E8A55" opacity=".7"/>
+            <path d="M376 362 Q404 336 432 362 L432 366 Q404 374 376 366 Z" fill="#4E5A3A" stroke="#333D26" stroke-width="2.5"/>
+            <path d="M398 344 v-9 M410 344 v-9" stroke="#333D26" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g transform="rotate(-16 306 420)">
+            <rect x="286" y="412" width="40" height="13" rx="6" fill="#8A6B4A" stroke="#5F4A32" stroke-width="2"/>
+            <path d="M326 412 Q340 418.5 326 425 Z" fill="#5F4A32"/>
+          </g>
+          <ellipse cx="508" cy="440" rx="13" ry="16" fill="#5B6B4A" stroke="#3B452E" stroke-width="2"/>
+          <rect x="504" y="420" width="8" height="8" rx="2" fill="#3B452E"/>
+          <circle class="seed" cx="120" cy="330" r="3" fill="#F6A81C" opacity=".8"/>
+          <circle class="seed s2" cx="300" cy="300" r="2.5" fill="#D7263D" opacity=".6"/>
+          <circle class="seed s3" cx="470" cy="290" r="3" fill="#1C7ED6" opacity=".55"/>
+          <text x="26" y="452" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="2" fill="#5A6472">СХЕМА · УМОВНЕ ПОЛЕ</text>
+        </svg>
+      </div>
+      <span class="hero-note">⚠ ЗНАК «МІНИ» — НЕ ВХОДЬ</span>
+      <div class="float-card fc1">
+        <span class="fc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+        <span><b>101 · ДСНС</b><small>рятувальники — цілодобово</small></span>
+      </div>
+      <div class="float-card fc2">
+        <span class="fc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21l-4-4Z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg></span>
+        <span><b>≥ 100 м</b><small>мінімальна безпечна відстань</small></span>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="alert-banner">
-  <span class="icon">⚠️</span>
-  <p><strong>УВАГА!</strong> Цей ресурс є виключно освітнім. При виявленні підозрілих предметів — негайно відійдіть і зателефонуйте: <strong>101</strong></p>
+<div class="ticker-zone" aria-hidden="true">
+  <div class="ticker"><div class="ticker-track">
+    <span>&nbsp;ОБЕРЕЖНО · МІНИ · НЕ ПІДХОДЬ · НЕ ЧІПАЙ · НЕ ПАНІКУЙ · ТЕЛЕФОНУЙ 101 · ОБЕРЕЖНО · МІНИ · НЕ ПІДХОДЬ · НЕ ЧІПАЙ · НЕ ПАНІКУЙ · ТЕЛЕФОНУЙ 101 ·&nbsp;</span>
+    <span>&nbsp;ОБЕРЕЖНО · МІНИ · НЕ ПІДХОДЬ · НЕ ЧІПАЙ · НЕ ПАНІКУЙ · ТЕЛЕФОНУЙ 101 · ОБЕРЕЖНО · МІНИ · НЕ ПІДХОДЬ · НЕ ЧІПАЙ · НЕ ПАНІКУЙ · ТЕЛЕФОНУЙ 101 ·&nbsp;</span>
+  </div></div>
 </div>
 
-<section id="catalog">
-  <div class="section-label">// БАЗА ЗНАНЬ</div>
-  <div class="section-title">ТИПИ НЕБЕЗПЕЧНИХ ПРЕДМЕТІВ</div>
-  <div class="catalog-tabs">
-    <button class="tab-btn active" onclick="filterCards('all', this)">ВСІ</button>
-    <button class="tab-btn" onclick="filterCards('prot', this)">ПРОТИПІХОТНІ</button>
-    <button class="tab-btn" onclick="filterCards('prot-tank', this)">ПРОТИТАНКОВІ</button>
-    <button class="tab-btn" onclick="filterCards('cluster', this)">КАСЕТНІ</button>
-    <button class="tab-btn" onclick="filterCards('trap', this)">ПАСТКИ</button>
-    <button class="tab-btn" onclick="filterCards('uxo', this)">НВП</button>
+<div class="stats wrap">
+  <div class="stats-grid">
+    <div class="stat" style="--sc:var(--red)" data-rev><div class="n"><span data-count="12">0</span></div><div class="l">типів загроз у каталозі</div></div>
+    <div class="stat" style="--sc:var(--blue-deep)" data-rev><div class="n"><span data-count="6">0</span></div><div class="l">кроків алгоритму порятунку</div></div>
+    <div class="stat" style="--sc:var(--green-deep)" data-rev><div class="n"><span data-count="100">0</span>+ м</div><div class="l">безпечна відстань відступу</div></div>
+    <div class="stat" style="--sc:var(--amber-deep)" data-rev><div class="n"><span data-count="101">0</span></div><div class="l">єдиний номер ДСНС України</div></div>
   </div>
-  <div class="catalog-grid" id="catalogGrid"></div>
+</div>
+
+<!-- ================= ВИДИ ЗАГРОЗ ================= -->
+<section id="types" data-spy>
+  <div class="wrap">
+    <div class="sec-head" data-rev>
+      <span class="overline">Розділ 01 · Каталог загроз</span>
+      <h2>Види вибухонебезпечних предметів</h2>
+      <p class="lead">Вибухонебезпечні предмети (ВНП) часто виглядають як іржавий метал, «іграшка» чи звичайна річ. Навчися розпізнавати їх — і ніколи не перевіряй свою здогадку дотиком. Натисни на картку, щоб побачити деталі.</p>
+    </div>
+    <div class="types-toolbar" data-rev>
+      <div class="search-box">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="typesSearch" type="search" placeholder="Пошук: «пелюстка», снаряд, дріт…" aria-label="Пошук у каталозі">
+      </div>
+      <div class="pills" role="group" aria-label="Фільтр категорій">
+        <button type="button" class="pill filter-pill active" data-cat="all">Усі</button>
+        <button type="button" class="pill filter-pill" data-cat="mine">Міни</button>
+        <button type="button" class="pill filter-pill" data-cat="ammo">Боєприпаси</button>
+        <button type="button" class="pill filter-pill" data-cat="trap">Пастки й розтяжки</button>
+        <button type="button" class="pill filter-pill" data-cat="sign">Ознаки</button>
+      </div>
+      <span id="typesCount"></span>
+    </div>
+    <div class="types-grid" id="typesGrid"></div>
+    <div id="typesEmpty">
+      <h3>Нічого не знайдено</h3>
+      <p>Спробуй інший запит або скинь фільтри — каталог містить 12 типів загроз.</p>
+      <button type="button" class="btn btn-ghost btn-sm" id="emptyReset">Скинути пошук і фільтри</button>
+    </div>
+  </div>
 </section>
 
-<section id="rules">
-  <div class="section-label">// КРИТИЧНО ВАЖЛИВО</div>
-  <div class="section-title">12 ПРАВИЛ ВИЖИВАННЯ</div>
-  <div class="rules-grid" id="rulesGrid"></div>
+<!-- ================= ПРАВИЛА ================= -->
+<section id="rules" data-spy>
+  <div class="wrap rules-grid">
+    <aside class="rules-side">
+      <div class="sec-head" data-rev>
+        <span class="overline">Розділ 02 · Пам’ятка</span>
+        <h2>Правила безпечної поведінки</h2>
+        <p class="lead">Одинадцять правил, які варто знати напам’ять. Відмічай засвоєні — прогрес збережеться у твоєму браузері.</p>
+      </div>
+      <div class="tri-ne" data-rev>
+        <span class="n1">НЕ ПІДХОДЬ</span>
+        <span class="n2">НЕ ЧІПАЙ</span>
+        <span class="n3">НЕ ПАНІКУЙ → 101</span>
+      </div>
+      <div class="progress-card" data-rev>
+        <div class="pt"><span>Засвоєно правил</span><b id="rulesProgressText">0 / 11</b></div>
+        <div class="pbar"><i id="rulesProgressFill"></i></div>
+        <p id="rulesStatus">Почни з правил «НІКОЛИ» — вони рятують життя найчастіше.</p>
+        <a id="rulesQuizCta" class="btn btn-green btn-sm" href="#quiz">Пам’ятку засвоєно! Перейти до тесту →</a>
+      </div>
+    </aside>
+    <div>
+      <div class="pills rules-pills" data-rev role="group" aria-label="Фільтр правил">
+        <button type="button" class="pill rule-pill active" data-rtype="all">Усі правила</button>
+        <button type="button" class="pill rule-pill" data-rtype="never">🚫 Ніколи</button>
+        <button type="button" class="pill rule-pill" data-rtype="always">✅ Завжди</button>
+      </div>
+      <div id="rulesList"></div>
+    </div>
+  </div>
 </section>
 
-<section id="quiz">
-  <div class="section-label">// ПЕРЕВІР СЕБЕ</div>
-  <div class="section-title">ТЕСТ НА ЗНАННЯ</div>
-  <div class="quiz-container">
-    <div id="quizMain">
-      <div class="quiz-progress" id="quizProgress"></div>
-      <div class="quiz-question-num" id="questionNum"></div>
-      <div class="quiz-question" id="questionText"></div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-      <div class="quiz-nav">
-        <div class="quiz-score">Правильно: <span id="scoreDisplay">0</span></div>
-        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none">ДАЛІ →</button>
+<!-- ================= АЛГОРИТМ ================= -->
+<section id="algorithm" data-spy>
+  <div class="wrap">
+    <div class="sec-head" data-rev>
+      <span class="overline">Розділ 03 · Інтерактивний сценарій</span>
+      <h2>Алгоритм дій у разі виявлення</h2>
+      <p class="lead">Ти на стежці помічаєш підозрілий предмет. Проведи себе через шість кроків порятунку: керуй сценарієм кнопками, клікай на кроки або гортай стрілками ← →.</p>
+    </div>
+    <div class="algo-rail" id="algoRail" data-rev role="tablist" aria-label="Кроки алгоритму"></div>
+    <div class="algo-grid" data-rev>
+      <div class="map-wrap" id="mapWrap" tabindex="0" aria-label="Схема сценарію. Використовуй стрілки клавіатури або свайп для перемикання кроків">
+        <svg viewBox="0 0 520 440" role="img" aria-label="Карта: людина відходить від небезпечного предмета безпечною відстанню">
+          <defs>
+            <pattern id="mgrid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M26 0H0V26" fill="none" stroke="#D8DCC8" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="520" height="440" fill="#F2F4E8"/>
+          <rect width="520" height="440" fill="url(#mgrid)"/>
+          <path d="M-10 90 Q120 40 250 84 T530 60" fill="none" stroke="#C9CFAF" stroke-width="2"/>
+          <path d="M-10 130 Q140 84 280 122 T530 104" fill="none" stroke="#D5DABD" stroke-width="2"/>
+          <path d="M-10 420 Q160 380 330 410 T530 396" fill="none" stroke="#C9CFAF" stroke-width="2"/>
+          <path id="trailPath" d="M60 402 C110 366 150 336 200 306 S282 262 312 236" fill="none" stroke="#B9AC8C" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+          <path d="M60 402 C110 366 150 336 200 306 S282 262 312 236" fill="none" stroke="#8F8468" stroke-width="2.5" stroke-dasharray="8 9" stroke-linecap="round"/>
+          <text x="52" y="428" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5" fill="#7A7460">СТЕЖКА</text>
+          <g id="safeRing">
+            <circle cx="105" cy="345" r="56" fill="#2F9E44" opacity=".08"/>
+            <circle cx="105" cy="345" r="56" fill="none" stroke="#2F9E44" stroke-width="2.5" stroke-dasharray="8 7"/>
+            <text x="105" y="292" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#22702F">БЕЗПЕЧНО · ≥100 м</text>
+          </g>
+          <circle cx="360" cy="180" r="64" fill="#D7263D" opacity=".08"/>
+          <circle cx="360" cy="180" r="64" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle class="dring" cx="360" cy="180" r="34" fill="none" stroke="#D7263D" stroke-width="2.5"/>
+          <circle class="dring d2" cx="360" cy="180" r="34" fill="none" stroke="#D7263D" stroke-width="2.5"/>
+          <g transform="translate(360 180)">
+            <path d="M0 -17 L16 12 H-16 Z" fill="#D7263D" stroke="#A81B2E" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="-2" y="-8" width="4" height="10" rx="2" fill="#FFFDF7"/>
+            <circle cx="0" cy="7" r="2.2" fill="#FFFDF7"/>
+          </g>
+          <text x="360" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" letter-spacing="1" fill="#A81B2E">НЕБЕЗПЕЧНА ЗОНА</text>
+          <g id="pedestrian" transform="translate(432 92)">
+            <ellipse cx="0" cy="14" rx="10" ry="3.5" fill="#212B36" opacity=".14"/>
+            <circle cx="0" cy="-12" r="6" fill="#C87406"/>
+            <path d="M-6 -4 Q0 -8 6 -4 L5 12 H-5 Z" fill="#C87406"/>
+          </g>
+          <g id="fStop" class="feat">
+            <rect x="396" y="34" width="74" height="28" rx="9" fill="#D7263D"/>
+            <path d="M424 62 l6 10 4 -10 Z" fill="#D7263D"/>
+            <text x="433" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#fff">СТІЙ!</text>
+          </g>
+          <g id="fShout" class="feat shout" stroke="#1C7ED6" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M330 206 q10 -8 12 -20"/>
+            <path d="M342 212 q14 -10 17 -27"/>
+            <path d="M354 218 q18 -12 22 -34"/>
+          </g>
+          <g id="fTrail" class="feat" fill="#14599A">
+            <circle cx="290" cy="252" r="4"/><circle cx="268" cy="266" r="4"/>
+            <circle cx="244" cy="280" r="4"/><circle cx="220" cy="294" r="4"/>
+            <circle cx="196" cy="308" r="4"/><circle cx="172" cy="320" r="4"/>
+            <circle cx="148" cy="332" r="4"/><circle cx="126" cy="340" r="4"/>
+          </g>
+          <g id="fFlag" class="feat">
+            <path d="M250 150 L316 168" stroke="#C2255C" stroke-width="2" stroke-dasharray="4 5"/>
+            <path d="M250 150 V106" stroke="#212B36" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M250 106 h30 l-7 9 7 9 h-30 Z" fill="#F6A81C" stroke="#C87406" stroke-width="2"/>
+            <text x="250" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#C2255C">ОРІЄНТИР · НЕ БІЛЯ ПРЕДМЕТА</text>
+          </g>
+          <g id="fPhone" class="feat">
+            <g transform="translate(178 386)">
+              <g class="phone-badge">
+                <rect x="-34" y="-17" width="68" height="34" rx="11" fill="#1C7ED6"/>
+                <text x="0" y="6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#fff">📞101</text>
+              </g>
+            </g>
+          </g>
+          <g id="fRescue" class="feat">
+            <g transform="translate(46 250)">
+              <path d="M0 -20 L17 -13 V2 c0 11 -8 17 -17 21 C-9 19 -17 13 -17 2 V-13 Z" fill="#2F9E44" stroke="#22702F" stroke-width="2.5"/>
+              <path d="M-6 0 l4.5 4.5 L8 -5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="0" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#22702F">ДСНС</text>
+            </g>
+            <path d="M70 268 Q92 292 100 316" fill="none" stroke="#2F9E44" stroke-width="2.5" stroke-dasharray="5 6"/>
+          </g>
+          <g id="walker">
+            <ellipse cx="0" cy="16" rx="12" ry="4" fill="#212B36" opacity=".18"/>
+            <circle cx="0" cy="-14" r="7.5" fill="#14599A"/>
+            <path d="M-7.5 -4 Q0 -9 7.5 -4 L6.5 14 H-6.5 Z" fill="#1C7ED6"/>
+            <circle cx="0" cy="-14" r="11.5" fill="none" stroke="#1C7ED6" stroke-width="2" opacity=".5"/>
+          </g>
+        </svg>
+        <span class="map-dist d-red" id="mapDist">0 м — ти надто близько!</span>
+        <span class="map-done">✓ АЛГОРИТМ ВИКОНАНО</span>
+        <span class="map-hint">← → АБО СВАЙП</span>
+      </div>
+      <div class="step-card">
+        <div class="step-body" id="stepBody">
+          <div class="step-kicker" id="stepNum">КРОК 1 / 6</div>
+          <h3 id="stepTitle"></h3>
+          <p id="stepText"></p>
+          <div class="step-tip tip-info" id="stepTip">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="stepTipText"></span>
+          </div>
+        </div>
+        <div class="algo-done" id="algoDone">
+          <div class="big-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3>Сценарій завершено!</h3>
+          <p>Ти щойно пройшов шість кроків, які рятують життя. Запам’ятай їх — і закріпи знання коротким тестом.</p>
+          <div class="row">
+            <button type="button" class="btn btn-ghost btn-sm" id="doneRestart">↺ Пройти сценарій ще раз</button>
+            <a class="btn btn-green btn-sm" href="#quiz">Перевір себе →</a>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn btn-ghost" id="btnPrev">← Назад</button>
+          <button type="button" class="btn btn-amber" id="btnNext">Далі →</button>
+          <button type="button" id="btnReset" title="Почати сценарій спочатку">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Спочатку
+          </button>
+        </div>
       </div>
     </div>
-    <div class="quiz-result" id="quizResult">
-      <div class="result-score" id="finalScore"></div>
-      <div class="result-label" id="resultLabel"></div>
-      <button class="btn-primary" onclick="restartQuiz()">ПРОЙТИ ЗНОВУ</button>
+    <div class="algo-tel" data-rev>
+      <a href="tel:101"><b>101</b><span>ДСНС України<small>рятувальники та сапери · цілодобово</small></span></a>
+      <a href="tel:102"><b>102</b><span>Національна поліція<small>огородження місця та охорона порядку</small></span></a>
     </div>
   </div>
 </section>
 
-<section id="map-section">
-  <div class="section-label">// РОЗПІЗНАВАННЯ</div>
-  <div class="section-title">ЯК ВИГЛЯДАЄ НЕБЕЗПЕКА</div>
-  <p style="color:var(--text-muted); margin-bottom: 32px; font-size: 14px; max-width: 600px; line-height: 1.7;">
-    Навіть у полі чи лісі небезпека не завжди очевидна. Наведіть курсор на елементи нижче, щоб дізнатись про ознаки небезпеки.
-  </p>
-  <div style="background:var(--surface); border:1px solid var(--border); padding:40px;">
-    <div class="field-scene" id="fieldScene">
-      <div class="field-safe-path"><div class="path-label">БЕЗПЕЧНА ЗОНА</div></div>
-      <div class="field-ground"></div>
+<!-- ================= МІФИ ================= -->
+<section id="myths" data-spy>
+  <div class="wrap">
+    <div class="sec-head" data-rev>
+      <span class="overline">Розділ 04 · Міфи та факти</span>
+      <h2>Небезпечні омани</h2>
+      <p class="lead">Ці чотири міфи щороку коштують людям здоров’я та життя. Натисни на картку, щоб перевернути її й побачити правду.</p>
     </div>
-    <div class="map-legend">
-      <div class="legend-item" style="color:var(--danger)"><div class="legend-dot"></div> Критично небезпечно</div>
-      <div class="legend-item" style="color:var(--warning)"><div class="legend-dot"></div> Підозрілий предмет</div>
-      <div class="legend-item" style="color:var(--accent)"><div class="legend-dot"></div> Безпечна зона</div>
-      <div class="legend-item" style="color:var(--text-muted)"><div class="legend-dot"></div> Знак попередження</div>
+    <div class="myths-grid" id="mythsGrid" data-rev></div>
+  </div>
+</section>
+
+<!-- ================= ТЕСТ ================= -->
+<section id="quiz" data-spy>
+  <div class="wrap">
+    <div class="sec-head" data-rev style="text-align:center">
+      <span class="overline" style="justify-content:center">Розділ 05 · Самоперевірка</span>
+      <h2>Перевір себе</h2>
+      <p class="lead" style="margin:0 auto">Вісім ситуацій — вісім рішень. Чи зможеш ти діяти правильно, коли це справді знадобиться?</p>
+    </div>
+    <div class="quiz-shell" data-rev>
+      <div class="quiz-top"></div>
+      <div id="quizBox"></div>
     </div>
   </div>
 </section>
 
-<section id="emergency">
-  <div class="section-label">// ЕКСТРЕНІ КОНТАКТИ</div>
-  <div class="section-title" style="color:var(--danger)">СЛУЖБИ ПОРЯТУНКУ</div>
-  <p style="color:var(--text-muted); margin-bottom: 40px; font-size: 14px; line-height:1.7; max-width:600px">
-    При виявленні вибухонебезпечного предмету — відійдіть на відстань не менше 300 метрів та викличте відповідні служби.
-  </p>
-  <div class="emergency-grid">
-    <div class="emergency-card"><div class="emergency-num">101</div><div class="emergency-service">ДСНС України</div><div class="emergency-desc">Державна служба надзвичайних ситуацій. Виявлення та знешкодження вибухонебезпечних предметів.</div></div>
-    <div class="emergency-card"><div class="emergency-num">102</div><div class="emergency-service">Поліція</div><div class="emergency-desc">Національна поліція України. Охорона місця виявлення, організація оточення та евакуація населення.</div></div>
-    <div class="emergency-card"><div class="emergency-num">103</div><div class="emergency-service">Швидка Допомога</div><div class="emergency-desc">При поранених або постраждалих внаслідок вибуху. Не переміщайте поранених без необхідності.</div></div>
-    <div class="emergency-card"><div class="emergency-num">112</div><div class="emergency-service">Єдина Екстрена Служба</div><div class="emergency-desc">Універсальний номер екстреної допомоги. Доступний з мобільного навіть без SIM-карти.</div></div>
-    <div class="emergency-card"><div class="emergency-num">1648</div><div class="emergency-service">Гаряча Лінія ДСНС</div><div class="emergency-desc">Безкоштовна гаряча лінія щодо роз'яснень та порядку дій при виявленні вибухонебезпечних предметів.</div></div>
-    <div class="emergency-card"><div class="emergency-num">0–800</div><div class="emergency-service">Психологічна допомога</div><div class="emergency-desc">0-800-505-170. Безкоштовна психологічна підтримка для постраждалих та очевидців вибухів.</div></div>
-  </div>
-  <div style="margin-top: 40px; background: rgba(255,34,34,0.06); border: 1px solid rgba(255,34,34,0.2); border-left: 4px solid var(--danger); padding: 24px 28px;">
-    <h3 style="font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--danger); margin-bottom:16px; letter-spacing:1px;">АЛГОРИТМ ДІЙ ПРИ ВИЯВЛЕННІ</h3>
-    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:20px;">
-      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--danger);line-height:1;flex-shrink:0">1</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ЗУПИНІТЬСЯ і не рухайтеся. Оцініть ситуацію. Не панікуйте.</p></div>
-      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--warning);line-height:1;flex-shrink:0">2</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ВІДІЙДІТЬ тим же шляхом яким прийшли, ступаючи у власні сліди.</p></div>
-      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent3);line-height:1;flex-shrink:0">3</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ПОВІДОМТЕ службам порятунку: 101 або 112. Точне місце.</p></div>
-      <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);line-height:1;flex-shrink:0">4</span><p style="font-size:13px;color:var(--text-muted);line-height:1.5">ПОПЕРЕДЬТЕ інших людей не наближатись до небезпечної зони.</p></div>
+<!-- ================= КОНТАКТИ ================= -->
+<section id="contacts" data-spy>
+  <div class="wrap">
+    <div class="sec-head" data-rev>
+      <span class="overline">Розділ 06 · Екстрена допомога</span>
+      <h2>Куди телефонувати та що казати</h2>
+      <p class="lead">Збережи ці номери в телефоні вже зараз. Дзвінок — лише з безпечної відстані, не менше ніж за 100 метрів від предмета.</p>
+    </div>
+    <div class="tel-grid" data-rev>
+      <a class="tel-card" style="--tc:var(--red)" href="tel:101">
+        <span class="t-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/></svg></span>
+        <span class="num">101</span><b>ДСНС України</b><small>Рятувальники, сапери, знешкодження ВНП. Цілодобово, безкоштовно.</small>
+      </a>
+      <a class="tel-card" style="--tc:var(--blue-deep)" href="tel:102">
+        <span class="t-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="num">102</span><b>Поліція</b><small>Огородження небезпечного місця, недопущення людей до зони ризику.</small>
+      </a>
+      <a class="tel-card" style="--tc:var(--amber-deep)" href="tel:112">
+        <span class="t-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+        <span class="num">112</span><b>Єдиний екстрений</b><small>Працює з мобільного, з’єднує з потрібною службою, якщо 101 недоступний.</small>
+      </a>
+      <a class="tel-card" style="--tc:var(--green-deep)" href="tel:103">
+        <span class="t-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/></svg></span>
+        <span class="num">103</span><b>Екстрена медична</b><small>Швидка допомога при пораненнях. Для студентів-медиків — викликати негайно.</small>
+      </a>
+    </div>
+    <div class="contact-grid">
+      <div class="ccard" data-rev>
+        <h3><span class="cc-ic" style="background:var(--blue-soft);color:var(--blue-deep)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></span>Що повідомити диспетчеру</h3>
+        <ul class="script-list">
+          <li><span class="k">ЩО</span><span>«Я знайшов предмет, схожий на міну / снаряд / гранату». Опиши вигляд, не наближаючись.</span></li>
+          <li><span class="k">ДЕ</span><span>Адреса або орієнтири: населений пункт, вулиця, що поруч. Якщо є — координати з телефона.</span></li>
+          <li><span class="k">КОЛИ</span><span>Час виявлення та чи є поруч люди, які можуть наближатися до предмета.</span></li>
+          <li><span class="k">ХТО</span><span>Своє ім’я та номер телефону. Не клади слухавку першим — диспетчер уточнить деталі.</span></li>
+        </ul>
+        <div class="script-quote">«Добрий день. Я знайшов підозрілий предмет, схожий на снаряд, біля посадки за школою в селі N, за 50 метрів від дороги. Ніхто не наближається. Мене звати Олена, мій номер — …»</div>
+        <button type="button" class="btn btn-ghost btn-sm" id="copyScript">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Скопіювати алгоритм і скрипт дзвінка
+        </button>
+      </div>
+      <div class="ccard" data-rev>
+        <h3><span class="cc-ic" style="background:var(--green-soft);color:var(--green-deep)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/></svg></span>Студентам-медикам: домедична допомога</h3>
+        <ul class="med-list">
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Спершу — безпека місця.</b> Не наближайся до зони вибуху: можливі повторна детонація та нерозірвані боєприпаси.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Виклич 103 і 101.</b> Допомога постраждалим — лише після підтвердження безпечної зони рятувальниками.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Критична кровотеча:</b> прямий тиск на рану, за наявності підготовки — турнікет вище рани. Фіксуй час накладання.</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Не ризикуй собою.</b> Рятувальник, який сам став постраждалим, не допоможе нікому. Безпека — перший крок будь-якого алгоритму.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pamyatka" data-rev>
+      <span class="p-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6Z"/></svg></span>
+      <div>
+        <h3>Пам’ятка «Мінна безпека» для друку</h3>
+        <p>Одна сторінка A4: три «НЕ», шість кроків алгоритму, екстрені номери. Роздрукуй і повісь у класі, гуртожитку чи вдома.</p>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-amber btn-sm" id="printBtn">🖨 Роздрукувати пам’ятку</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="copyAlgo">Скопіювати текстом</button>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
+<!-- ================= ФУТЕР ================= -->
 <footer>
-  <div class="footer-logo">МІН! НА БЕЗПЕКА</div>
-  <p class="footer-text">Цей портал створено виключно з освітньою метою. Інформація не замінює професійного навчання. Лише сертифіковані спеціалісти ДСНС мають право поводитись з вибухонебезпечними предметами.</p>
+  <div class="hazard"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 44 40 H4 Z" fill="#F6A81C" stroke="#212B36" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="16" width="4" height="12" rx="2" fill="#212B36"/><circle cx="24" cy="33.5" r="2.6" fill="#212B36"/></svg>
+          <b>Мінна безпека</b>
+        </div>
+        <p class="foot-college">Комунальний заклад Сумської обласної ради «Шосткинський фаховий медичний коледж»</p>
+        <p class="foot-note">Інтерактивний навчальний посібник з безпеки життєдіяльності. Матеріали підготовлено за рекомендаціями ДСНС України. Посібник має інформаційний характер: у разі виявлення ВНП телефонуйте 101.</p>
+      </div>
+      <div>
+        <div class="foot-h">Розділи</div>
+        <ul class="foot-links">
+          <li><a href="#types">Види загроз</a></li>
+          <li><a href="#rules">Правила поведінки</a></li>
+          <li><a href="#algorithm">Алгоритм дій</a></li>
+          <li><a href="#myths">Міфи та факти</a></li>
+          <li><a href="#quiz">Тест знань</a></li>
+          <li><a href="#contacts">Контакти та пам’ятка</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Екстрені номери</div>
+        <ul class="foot-tel">
+          <li><b>101</b> ДСНС · рятувальники</li>
+          <li><b>102</b> Поліція</li>
+          <li><b>103</b> Швидка медична</li>
+          <li><b>104</b> Аварійна газова</li>
+          <li><b>112</b> Єдиний екстрений</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 · Шосткинський фаховий медичний коледж</span>
+      <span>НЕ ПІДХОДЬ · НЕ ЧІПАЙ · НЕ ПАНІКУЙ · 101</span>
+    </div>
+  </div>
+  <div class="foot-wm" aria-hidden="true">БЕЗПЕКА</div>
 </footer>
 
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalClick(event)">
-  <div class="modal" id="mineModal">
-    <div class="modal-header">
-      <div>
-        <div class="card-category" id="modalCategory"></div>
-        <div class="modal-title" id="modalTitle"></div>
-      </div>
-      <button class="modal-close" onclick="closeMineModal()">✕</button>
+<button type="button" id="toTop" aria-label="Повернутися нагору">
+  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ================= МОДАЛКА ================= -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="scrim" id="modalScrim"></div>
+  <div id="modalPanel">
+    <div class="modal-top">
+      <span id="modalCat" class="chip chip-red"></span>
+      <h3 id="modalTitle"></h3>
+      <button type="button" class="mnav" id="modalPrev" aria-label="Попередня картка"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <button type="button" class="mnav" id="modalNext" aria-label="Наступна картка"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mnav" id="modalClose" aria-label="Закрити"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
+<!-- ================= ДРУК ================= -->
+<div id="printSheet">
+  <h1>МІННА БЕЗПЕКА — пам’ятка</h1>
+  <p class="ps-college">КЗ Сумської обласної ради «Шосткинський фаховий медичний коледж» · за рекомендаціями ДСНС України</p>
+  <div class="ps-ne">НЕ ПІДХОДЬ! НЕ ЧІПАЙ! НЕ ПАНІКУЙ! ТЕЛЕФОНУЙ 101!</div>
+  <h2>Алгоритм дій у разі виявлення вибухонебезпечного предмета</h2>
+  <ol>
+    <li><b>Зупинись і не панікуй.</b> Не роби жодного кроку вперед.</li>
+    <li><b>Не підходь і не чіпай.</b> Не торкайся, не пересувай, не накривай предмет.</li>
+    <li><b>Попередь інших голосом:</b> «Стій! Небезпечно!» — не наближаючись до них.</li>
+    <li><b>Відійди власними слідами</b> тим шляхом, яким прийшов, щонайменше на 100 м. Не біжи.</li>
+    <li><b>Познач орієнтир з безпечної відстані та телефонуй 101 або 102.</b> Повідом: що, де, коли, своє ім’я і номер.</li>
+    <li><b>Дочекайся фахівців.</b> Не повертайся до предмета і не пускай інших.</li>
+  </ol>
+  <h2>Ніколи</h2>
+  <ul>
+    <li>Не торкайся і не пересувай знахідки — навіть іржаві та «старі».</li>
+    <li>Не підходь ближче заради фото. Не користуйся телефоном біля предмета.</li>
+    <li>Не розпалюй багаття, не копай і не коси в незнайомих місцях.</li>
+    <li>Не заходь у покинуті будівлі, окопи й посадки. Не підбирай «цікаві» речі.</li>
+  </ul>
+  <h2>Завжди</h2>
+  <ul>
+    <li>Ходи лише перевіреними дорогами; дивись під ноги та на 2–3 м уперед.</li>
+    <li>Попереджай інших про небезпечні місця; навчи дітей: «Побачив — не чіпай — скажи дорослим».</li>
+    <li>Слідкуй за офіційними повідомленнями ДСНС і місцевої влади. Сумніваєшся — вважай предмет небезпечним.</li>
+  </ul>
+  <p class="ps-tel">101 — ДСНС · 102 — поліція · 103 — швидка · 112 — єдиний екстрений</p>
+  <p class="ps-foot">Роздрукуй і розмісти на видному місці. Безпечна відстань від ВНП — не менше 100 м; від авіабомб — за вказівками ДСНС (понад 1 км).</p>
+</div>
+
 <script>
-const minesData = [
-  { id:1, category:'prot', name:'ПМН-2', short:'Радянська протипіхотна натискна міна. Одна з найпоширеніших в Україні.', danger:'high', icon:'💀',
-    full:{ type:'Протипіхотна натискна', origin:'СРСР / Росія', trigger:'Натискний — 8–25 кг', explosive:'ТНТ, 40г', size:'Ø120×46мм', color:'Темно-зелена, темно-коричнева',
-      signs:'Круглий пластиковий корпус, злегка піднятий над землею. Може бути частково прихована під листям або землею.',
-      warning:'Надзвичайно небезпечна. Чутлива до натиску. Може зберігати боєздатність десятки років. Масово застосовувалась у конфліктах на Донбасі.',
-      rules:['Не наближайтесь','Не намагайтесь пересунути або знешкодити','Позначте місце та відійдіть на 300м','Зателефонуйте 101'] } },
-  { id:2, category:'prot', name:'МОН-50', short:'Протипіхотна осколкова направлена міна. Уражає металевими кульками у секторі 54°.', danger:'high', icon:'⚠️',
-    full:{ type:'Протипіхотна направлена осколкова', origin:'СРСР / Росія', trigger:'Натискний, розтяжка або дистанційний', explosive:'ПВВ-5А, 700г', size:'226×68×59мм', color:'Зелена, на металевих ніжках',
-      signs:'Прямокутна кришка на металевих ніжках. Може бути у траві. Зворотна сторона з написом "ОБРАТНАЯ СТОРОНА БЕЗОПАСНА".',
-      warning:'Уражає до 50 метрів металевими кульками. Смертельно небезпечна. Часто встановлюється з розтяжкою.',
-      rules:['Не торкатись і не смикати дроти поруч','Обходьте широкою дугою','Повідомте 101','Не заходьте у зону ураження'] } },
-  { id:3, category:'prot', name:'ПФМ-1 "Метелик"', short:'Міна-метелик. Форма приваблює дітей. Надзвичайно небезпечна для дітей!', danger:'high', icon:'🦋',
-    full:{ type:'Протипіхотна авіаційна розсіювана', origin:'СРСР / Росія', trigger:'Натискний або похилення', explosive:'Рідка вибухівка, 40мл', size:'120×65×20мм', color:'Зелена, оливкова, камуфляж',
-      signs:'Форма схожа на метелика або листок. Пластиковий корпус. Маленький розмір. Розсіюється з літаків у великих кількостях.',
-      warning:'КРИТИЧНО НЕБЕЗПЕЧНА ДЛЯ ДІТЕЙ! Форма метелика приваблює дітей. При підніманні або натисканні спрацьовує.',
-      rules:['Негайно відвести дітей від місця виявлення','НІКОЛИ не піднімати','Не наступати','Зателефонуйте 101'] } },
-  { id:4, category:'prot-tank', name:'ТМ-62М', short:'Протитанкова металева міна. Найпоширеніша в Україні протитанкова міна.', danger:'high', icon:'🔴',
-    full:{ type:'Протитанкова натискна', origin:'СРСР / Росія', trigger:'Натискний — 150–500 кг', explosive:'ТНТ, 7–8.5 кг', size:'Ø320×128мм', color:'Темно-зелена, металевий або пластиковий корпус',
-      signs:'Велика кругла міна (32см у діаметрі). Найчастіше закопана. Може мати вертикальний штир-датчик.',
-      warning:'Незважаючи на назву — смертельно небезпечна для людини. 7–8кг ТНТ знищать будь-яку техніку та вб\'ють у радіусі кількох метрів.',
-      rules:['Не наступати на підозрілі здуття ґрунту','При виявленні — позначте та викличте 101','Не намагатись викопати або перемістити'] } },
-  { id:5, category:'prot-tank', name:'ТМ-62П3', short:'Пластикова протитанкова міна. Важко виявляється металодетекторами.', danger:'high', icon:'🟡',
-    full:{ type:'Протитанкова, мінімально-металева', origin:'СРСР / Росія', trigger:'Натискний — 250–500 кг', explosive:'МС, 7.5 кг', size:'Ø320×108мм', color:'Зелена або чорна пластик',
-      signs:'Округла, пластикова. Деколи видно краї пластику або характерне здуття ґрунту.',
-      warning:'Пластиковий корпус робить її практично невидимою для стандартних металодетекторів.',
-      rules:['Використовуйте тільки перевірені шляхи','При виявленні — 101','Не намагатись самостійно знешкодити'] } },
-  { id:6, category:'cluster', name:'ПТАБ-2.5', short:'Протитанкова авіабомба. Розсіюється у великій кількості з авіації. До 30% невибухів.', danger:'high', icon:'💥',
-    full:{ type:'Касетний авіаційний бойовий елемент', origin:'СРСР / Росія', trigger:'Інерційний або самоліквідатор', explosive:'Кумулятивний, 1.5кг загальна маса', size:'Ø65×130мм', color:'Срібляста, жовта, олива',
-      signs:'Невеличкий циліндр з хвостовим оперенням. До 30% не підриваються при падінні. Розсіюється десятками з касети.',
-      warning:'До 30% не вибухають при падінні, залишаючись небезпечними. Чутливі до будь-якого руху. Розсіяні на великих площах.',
-      rules:['Небезпечна зона 50м від кожного елемента','При виявленні — 101','Не намагатись знешкодити самостійно'] } },
-  { id:7, category:'cluster', name:'Суббоєприпаси BM-1', short:'Малі касетні елементи. Висока частота невибухів. Дуже небезпечні.', danger:'high', icon:'🔶',
-    full:{ type:'Касетний авіаційний бойовий елемент (малий)', origin:'Різного походження', trigger:'Інерційний або уповільнювач', explosive:'Кумулятивний', size:'Ø45–70мм',color:'Жовта, зелена, сіра',
-      signs:'Дуже маленький, схожий на батарейку або іграшку. Хвостове оперення може бути відірвано.',
-      warning:'Через малий розмір легко сплутати з побутовими предметами. Висока частота невибухів — особлива небезпека.',
-      rules:['Не підбирати предмети схожі на іграшки або батарейки','Дітям не торкатись невідомих предметів','Зателефонуйте 101'] } },
-  { id:8, category:'trap', name:'Розтяжка', short:'Стандартна мінна розтяжка. Тонкий дріт підключений до запалу — граната або міна.', danger:'high', icon:'🧵',
-    full:{ type:'Детонуючий пристрій з дротяним спусковим механізмом', origin:'Різного походження', trigger:'Натяг дроту або нитки', explosive:'Граната, міна або саморобний пристрій', size:'Різний', color:'Тонкий дріт або нитка, часто невидима',
-      signs:'Тонкий дріт на висоті 5–50см від землі. Прикріплений до дерева, паркану, стовпа. У будівлях — до дверей або ящиків.',
-      warning:'Практично невидима вночі або в густій траві. Дуже поширена в зонах збройних конфліктів.',
-      rules:['Перевіряйте рамки дверей перед відкриттям','При виявленні дроту — ЗУПИНІТЬСЯ і відступіть','Зателефонуйте 101'] } },
-  { id:9, category:'trap', name:'Пастка-сюрприз', short:'Замаскований вибуховий пристрій у побутових предметах: іграшка, телефон, гаманець.', danger:'high', icon:'🎭',
-    full:{ type:'Саморобний вибуховий пристрій / замаскована пастка', origin:'Різного походження', trigger:'Піднімання, відкривання, натискання', explosive:'Різний', size:'Різний', color:'Будь-який — маскується під побутові предмети',
-      signs:'Будь-який покинутий привабливий предмет: іграшка, телефон, гаманець, пляшка, валіза.',
-      warning:'Психологічна пастка — розрахована на те, що люди підберуть привабливий предмет. Особливо небезпечна для дітей.',
-      rules:['НІКОЛИ не піднімайте покинуті предмети в зонах конфлікту','Навчіть дітей: "Чуже — не чіпай"','Підозрілий предмет → повідомте 102'] } },
-  { id:10, category:'uxo', name:'Авіабомба НВП', short:'Нерозірвана авіабомба. Може роками залишатись у ґрунті повністю боєздатною.', danger:'high', icon:'⚫',
-    full:{ type:'Авіаційний боєприпас, що не вибухнув', origin:'Різного походження', trigger:'Пошкодження, нагрів, вібрація', explosive:'Від 50 до 1500кг', size:'Від 50см до кількох метрів', color:'Темно-зелена або сіра, може бути вкрита іржею',
-      signs:'Великий циліндричний предмет у ґрунті або на поверхні. Може мати хвостове оперення. Іноді лише хвіст виглядає з-під землі.',
-      warning:'НАДЗВИЧАЙНО НЕБЕЗПЕЧНА! Може місяцями залишатись боєздатною. При виявленні — евакуюйте всіх у радіусі 1 км.',
-      rules:['Евакуюйте всіх у радіусі 1км','Не наближайтесь ближче 300м','Зателефонуйте 101 та опишіть предмет'] } },
-  { id:11, category:'uxo', name:'Артснаряд НВП', short:'Артилерійський снаряд, що не вибухнув. Вкрай нестабільний після удару.', danger:'high', icon:'🔩',
-    full:{ type:'Нерозірваний артилерійський боєприпас', origin:'Різного походження', trigger:'Вібрація, нагрів, пошкодження', explosive:'ТНТ або інша речовина, 0.5–10кг', size:'30–155мм у діаметрі', color:'Металевий, часто вкритий іржею або деформований',
-      signs:'Металевий циліндр з конічним носом. Може бути на поверхні або вкопаний. Часто деформований при ударі.',
-      warning:'Через деформацію при ударі — вкрай нестабільний. Може вибухнути від найменшого поштовху або нагріву.',
-      rules:['Не торкатись навіть якщо виглядає "старим"','Не розпалювати вогнище поруч','Зателефонуйте 101'] } },
-  { id:12, category:'uxo', name:'Ручна граната НВП', short:'Нерозірвана ручна граната. Зустрічається у покинутих позиціях та будівлях.', danger:'mid', icon:'🥚',
-    full:{ type:'Нерозірваний ручний боєприпас', origin:'Різного походження', trigger:'Витягнення чеки, нагрів, пошкодження', explosive:'ТНТ або гексоген, 60–70г', size:'70–110мм у висоту', color:'Темно-зелена, чорна, металева',
-      signs:'Маленький яйцеподібний або циліндричний предмет. Може мати чеку (металеве кільце) або без неї.',
-      warning:'Граната без чеки — надзвичайно небезпечна. Навіть з чекою — може вибухнути від пошкодження корпусу.',
-      rules:['Не торкатись','Відійдіть на 300м та зателефонуйте 101','Не намагатись перевірити стан предмету'] } }
-];
-
-const rulesData = [
-  { num:'01', icon:'🚫', title:'НЕ ТОРКАЙСЯ', text:'Ніколи не торкайтеся, не піднімайте і не пересувайте незнайомі предмети. Навіть інертна на вигляд міна може миттєво спрацювати.' },
-  { num:'02', icon:'👁️', title:'ДИВИСЬ ПІД НОГИ', text:'Завжди дивіться куди ступаєте. Натягнуті нитки, дроти, незвичні горбки на землі — ознаки небезпеки.' },
-  { num:'03', icon:'🛤️', title:'ТІЛЬКИ ВІДОМІ ШЛЯХИ', text:'Рухайтеся лише перевіреними стежками та дорогами. Не сходьте з асфальту в незнайомих місцях.' },
-  { num:'04', icon:'📞', title:'НЕГАЙНО ПОВІДОМ', text:'При виявленні підозрілого предмету — відійдіть на безпечну відстань (мінімум 300м) і зателефонуйте 101.' },
-  { num:'05', icon:'🏚️', title:'ОБЕРЕЖНО В БУДІВЛЯХ', text:'Покинуті будівлі, підвали, горища можуть бути заміновані. Не відкривайте двері та ящики у занедбаних місцях.' },
-  { num:'06', icon:'🎁', title:'НЕ БРИ РЕЧІ', text:'Не підбирайте покинуті іграшки, телефони, гаманці — вони можуть бути замаскованими пастками.' },
-  { num:'07', icon:'👦', title:'ПОЯСНИ ДІТЯМ', text:'Розкажіть дітям про небезпеку. Навчіть їх правилу "Побачив — відійди — повідом". Діти часто підбирають незнайомі предмети через цікавість.' },
-  { num:'08', icon:'🌧️', title:'ПІСЛЯ ДОЩУ — ОБЕРЕЖНО', text:'Після зливи або повені міни можуть виходити на поверхню або переміщатись. Будьте особливо уважні.' },
-  { num:'09', icon:'🐄', title:'ТВАРИНИ — ПОПЕРЕДЖЕННЯ', text:'Загибель або поранення тварин може свідчити про наявність мін на певній території.' },
-  { num:'10', icon:'🚜', title:'ПОЛЯ ТА САДИ', text:'Не виходьте на сільськогосподарські поля без дозволу та перевірки. Рілля може бути ще не розміновано.' },
-  { num:'11', icon:'💣', title:'НЕ ГАСІТЬ ПОЖЕЖУ', text:'Якщо в місці пожежі є підозра на наявність боєприпасів — не намагайтеся гасити самостійно. Дочекайтеся фахівців.' },
-  { num:'12', icon:'🗺️', title:'СЛІДКУЙ ЗА КАРТАМИ', text:'Використовуйте офіційні карти мінної небезпеки від ДСНС перед тим, як рухатись у потенційно небезпечних районах.' }
-];
-
-const quizData = [
-  { q:'ЩО РОБИТИ ЯКЩО ВИ ЗНАЙШЛИ ПІДОЗРІЛИЙ ПРЕДМЕТ?', options:['Підняти і розглянути ближче','Сфотографувати впритул','Відійти тим же шляхом і зателефонувати 101','Накрити предмет і залишитись чекати'], correct:2, feedback:'Правильно! Відступіть тим же шляхом (у власні сліди), на відстань не менше 300 метрів і зателефонуйте до ДСНС за номером 101.' },
-  { q:'ЯКА ОЗНАКА РОЗТЯЖКИ?', options:['Великий предмет на землі','Тонкий дріт або нитка на висоті 5–50см','Запах пороху','Деформований ґрунт'], correct:1, feedback:'Розтяжка — це зазвичай тонкий металевий дріт або нитка, натягнута на висоті 5–50 сантиметрів від землі між деревами, кущами або іншими предметами.' },
-  { q:'ЧОМУ МІНА "МЕТЕЛИК" ОСОБЛИВО НЕБЕЗПЕЧНА ДЛЯ ДІТЕЙ?', options:['Вона завжди яскравого кольору','Вона видає звук','Форма нагадує іграшку або листок','Вона дуже велика і помітна'], correct:2, feedback:'Міна ПФМ-1 ("метелик") має форму, яка нагадує метелика або листок. Це приваблює дітей, які можуть підняти її, думаючи що це іграшка.' },
-  { q:'НА ЯКУ МІНІМАЛЬНУ ВІДСТАНЬ ПОТРІБНО ВІДІЙТИ ВІД ЗНАЙДЕНОЇ МІНИ?', options:['Не менше 10 метрів','Не менше 50 метрів','Не менше 100 метрів','Не менше 300 метрів'], correct:3, feedback:'Мінімальна безпечна відстань — 300 метрів. Для великих боєприпасів (авіабомб, снарядів) рекомендована відстань евакуації — 1 кілометр.' },
-  { q:'ЧИ МОЖНА ЗДАВАТИ ЗНАЙДЕНИЙ СНАРЯД У МЕТАЛОБРУХТ?', options:['Так, якщо він старий і проіржавілий','Так, якщо він без запалу','Ні — зовнішній стан не впливає на небезпеку','Так, якщо знайдений у полі'], correct:2, feedback:'Ні! Іржавий снаряд може бути навіть небезпечнішим через нестабільність вибухівки. Категорично заборонено здавати знайдені боєприпаси у металобрухт.' },
-  { q:'ЯКИ ДІЇ ПРАВИЛЬНІ ЯКЩО ПОЧУЛИ ВИБУХ НЕПОДАЛІК?', options:['Побігти подивитись що сталося','Лягти на землю і закрити голову руками','Зателефонувати друзям','Продовжувати рух'], correct:1, feedback:'При звуці вибуху поруч — негайно ляжте на землю, закрийте голову руками. Це захистить від осколків. Після того як стихне — відповзіть та зателефонуйте 101.' },
-  { q:'ЯКИЙ НОМЕР ДСНС УКРАЇНИ?', options:['102','103','101','104'], correct:2, feedback:'Номер ДСНС — 101. Також можна дзвонити на 112, який доступний з будь-якого мобільного навіть без SIM-карти.' },
-  { q:'ЩО РОБИТИ ЯКЩО ПОБАЧИЛИ ГРАНАТУ У ПОКИНУТОМУ БУДИНКУ?', options:['Перевірити чи є чека','Взяти і викинути у воду','Не торкатись, відійти і зателефонувати 101','Накрити ковдрою'], correct:2, feedback:'Ні в якому разі не торкайтесь і не намагайтесь перевірити стан гранати. Відійдіть на безпечну відстань та зателефонуйте 101.' }
-];
-
-const fieldItems = [
-  { x:12, y:52, icon:'🚧', name:'Знак небезпеки', desc:'Попередження про мінне поле.' },
-  { x:25, y:68, icon:'💀', name:'ПМН-2 (прихована)', desc:'Підозріле здуття ґрунту. Можлива міна!' },
-  { x:40, y:55, icon:'🧵', name:'Розтяжка', desc:'Тонкий дріт між кущами. Небезпечно!' },
-  { x:68, y:60, icon:'🦋', name:'ПФМ-1 "Метелик"', desc:'Схожа на листок. Не піднімати!' },
-  { x:58, y:78, icon:'🔩', name:'Снаряд НВП', desc:'Нерозірваний снаряд. Смертельна небезпека!' },
-  { x:82, y:65, icon:'🎁', name:'Підозрілий предмет', desc:'Покинута сумка. Можлива пастка!' },
-  { x:80, y:35, icon:'🚧', name:'Знак небезпеки', desc:'Межа небезпечної зони.' },
-];
-
-let currentQuestion = 0, score = 0, answered = false;
-
-function getCategoryLabel(cat) {
-  return { prot:'// ПРОТИПІХОТНА', 'prot-tank':'// ПРОТИТАНКОВА', cluster:'// КАСЕТНА', trap:'// ПАСТКА / РОЗТЯЖКА', uxo:'// НВП' }[cat] || cat;
+'use strict';
+/* ================= УТИЛІТИ ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg, icon){
+  const box = $('#toasts');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = (icon || '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>') + '<span></span>';
+  t.querySelector('span').textContent = msg;
+  box.appendChild(t);
+  while(box.children.length > 3) box.firstChild.remove();
+  setTimeout(()=>{ t.classList.add('out'); setTimeout(()=>t.remove(), 320); }, 2600);
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function copyText(txt, okMsg){
+  const done = ()=>toast(okMsg || 'Скопійовано в буфер обміну');
+  const fallback = ()=>{
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('Не вдалося скопіювати', '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'); }
+    ta.remove();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fallback); }
+  else fallback();
 }
 
-function filterCards(cat, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const grid = document.getElementById('catalogGrid');
-  const items = cat === 'all' ? minesData : minesData.filter(m => m.category === cat);
-  grid.innerHTML = items.map(m => `
-    <div class="mine-card danger-${m.danger}" onclick="openMineModal(${m.id})">
-      <div class="card-category">${getCategoryLabel(m.category)}</div>
-      <div class="card-name">${m.name}</div>
-      <p class="card-desc">${m.short}</p>
-      <span class="danger-badge badge-${m.danger}">${m.danger==='high'?'⚠ КРИТИЧНА НЕБЕЗПЕКА':m.danger==='mid'?'! НЕБЕЗПЕЧНО':'ℹ ОБЕРЕЖНО'}</span>
-      <div class="card-icon">${m.icon}</div>
-    </div>
-  `).join('');
+/* ================= ІКОНКИ ================= */
+const P = {
+  hand:'<path d="M7 11.5V7a1.4 1.4 0 0 1 2.8 0v3.4M9.8 10V5.2a1.4 1.4 0 0 1 2.8 0V10M12.6 10V6.2a1.4 1.4 0 0 1 2.8 0v4.6M15.4 10.8V8.2a1.4 1.4 0 0 1 2.8 0v5.4c0 3.8-2.5 6.4-6.2 6.4h-.8c-2.3 0-3.7-1-4.9-2.9L4 13.7a1.5 1.5 0 0 1 2.4-1.8l.7 1"/>',
+  slash:'<path d="M3 3l18 18"/>',
+  camera:'<path d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V8.5A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13.5" r="3.6"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>',
+  fire:'<path d="M12 2.5s5.5 4.6 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2 .9-3.7 2.1-5.3.4 1.8 1.4 2.6 1.4 2.6S9.3 6.4 12 2.5Z"/><path d="M12 21.5v-3"/>',
+  house:'<path d="M3 11 12 3l9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/>',
+  gift:'<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V21h14v-8.5M12 8.5V21"/><path d="M12 8.5C9 8.5 7 7 7 5.4 7 4 8.2 3 9.5 3c2 0 2.5 2.5 2.5 5.5Zm0 0c3 0 5-1.5 5-3.1C17 4 15.8 3 14.5 3c-2 0-2.5 2.5-2.5 5.5Z"/>',
+  road:'<path d="M4.5 22 9.5 2M19.5 22 14.5 2"/><path d="M12 5v3M12 12v3M12 19v3"/>',
+  eye:'<path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  mega:'<path d="M3 10v4a1 1 0 0 0 1 1h2l8 5V4L6 9H4a1 1 0 0 0-1 1Z"/><path d="M17.5 8.5a5 5 0 0 1 0 7M20 6a8.5 8.5 0 0 1 0 12"/>',
+  kids:'<circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M4 21v-4a4 4 0 0 1 8 0v4M13.5 21v-3a3 3 0 0 1 6 0v3"/>',
+  map:'<path d="M2 6v16l6.5-3.5 7 3.5L22 18.5V2l-6.5 3.5-7-3.5L2 6Z"/><path d="M8.5 2v16.5M15.5 5.5V22"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  shield:'<path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z"/>',
+  alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  spark:'<path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>'
+};
+function icon(name, extra){
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name]||'') + (extra ? P[extra] : '') + '</svg>';
 }
 
-function openMineModal(id) {
-  const m = minesData.find(x => x.id === id);
-  if (!m) return;
-  const f = m.full;
-  document.getElementById('modalCategory').textContent = getCategoryLabel(m.category);
-  document.getElementById('modalTitle').textContent = m.name;
-  document.getElementById('modalBody').innerHTML = `
-    <div class="info-grid">
-      <div class="info-item"><div class="info-label">Тип</div><div class="info-value">${f.type}</div></div>
-      <div class="info-item"><div class="info-label">Походження</div><div class="info-value">${f.origin}</div></div>
-      <div class="info-item"><div class="info-label">Спуск</div><div class="info-value">${f.trigger}</div></div>
-      <div class="info-item"><div class="info-label">Вибухова речовина</div><div class="info-value">${f.explosive}</div></div>
-      <div class="info-item"><div class="info-label">Розміри</div><div class="info-value">${f.size}</div></div>
-      <div class="info-item"><div class="info-label">Зовнішній вигляд</div><div class="info-value">${f.color}</div></div>
-    </div>
-    <div class="warning-box"><h4>⚠ Ознаки виявлення</h4><p>${f.signs}</p></div>
-    <div class="warning-box"><h4>☠ Попередження про небезпеку</h4><p>${f.warning}</p></div>
-    <div class="safe-box"><h4>✓ Правила безпеки</h4><ul>${f.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
-  `;
-  document.getElementById('modalOverlay').classList.add('open');
+/* ================= ДАНІ: КАТАЛОГ ================= */
+const CATS = {
+  mine:{label:'Міни', chip:'chip-red', art:'art-red', tc:'tc-red'},
+  ammo:{label:'Боєприпаси', chip:'chip-orange', art:'art-orange', tc:'tc-orange'},
+  trap:{label:'Пастки й розтяжки', chip:'chip-magenta', art:'art-magenta', tc:'tc-magenta'},
+  sign:{label:'Ознаки замінування', chip:'chip-blue', art:'art-blue', tc:'tc-blue'}
+};
+const GROUND = '<ellipse cx="100" cy="119" rx="80" ry="11" fill="#E9E1CF"/><g stroke="#7FA65A" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M28 117q3-11 0-17M36 118q-4-9-1-15M168 117q3-11 0-16M176 118q-4-9-1-14"/></g>';
+const ITEMS = [
+{ id:'pfm', cat:'mine', name:'ПФМ-1 «Пелюстка»', sub:'Протипіхотна міна у формі листка з «крилом». Особливо небезпечна для дітей.',
+  look:'Пластиковий корпус завдовжки близько 12 см із виступом-«крилом». Колір — зелений, коричневий або хакі, тож у траві чи листі її майже не видно. Зовні нагадує іграшку-планер.',
+  where:'Розкидається авіацією та ракетами на великі площі: узбіччя, поля, лісосмуги, двори, дачні ділянки. Може лежати на поверхні роками.',
+  danger:'Здетонує від натискання рукою чи ногою (кілька кілограмів зусилля). Спричиняє тяжкі каліцтва стопи та кисті. Не має видимого запалу — «безпечною» не буває.',
+  tip:'Побачив «листок» із пластику — завмри, відійди своїми слідами та телефонуй 101. Поясни дітям: це не іграшка.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<circle cx="96" cy="94" r="42" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><g transform="translate(96 94) rotate(-14)"><path d="M-34 0Q-10-26 22-18Q40-12 38 2Q20 16-8 14Q-28 12-34 0Z" fill="#6C7F3E" stroke="#4C5A2B" stroke-width="2.5"/><path d="M22-18 54-34 60-26 38-6Z" fill="#8A9B57" stroke="#4C5A2B" stroke-width="2.5"/><circle cx="-6" cy="-2" r="5" fill="#4C5A2B"/></g><g transform="translate(158 62) rotate(24) scale(.45)"><path d="M-34 0Q-10-26 22-18Q40-12 38 2Q20 16-8 14Q-28 12-34 0Z" fill="#7A6A45" stroke="#57492E" stroke-width="3"/><path d="M22-18 54-34 60-26 38-6Z" fill="#94835C" stroke="#57492E" stroke-width="3"/></g><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">СХОЖА НА ЛИСТОК ЧИ ІГРАШКУ</text></svg>' },
+{ id:'pmn', cat:'mine', name:'ПМН-2', sub:'Протипіхотна фугасна міна-«таблетка» з хрестоподібним датчиком.',
+  look:'Кругла, діаметром близько 12 см, темно-зелена, коричнева або чорна. Зверху — характерна хрестовина датчика цілі. Часто лежить на поверхні або ледь присипана ґрунтом.',
+  where:'Встановлюється вручну на стежках, у траві, на узбіччях, біля покинутих позицій та будівель.',
+  danger:'Спрацьовує від натискання ногою. Уражає стопу та ногу вибухом заряду. З часом підривник стає непередбачуваним і ще чутливішим.',
+  tip:'Кругла «таблетка» з хрестом зверху — це міна. Не наступай і не наближайся: відійди та повідом 101.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<circle cx="100" cy="93" r="42" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><ellipse cx="100" cy="108" rx="36" ry="8" fill="#2A331F" opacity=".3"/><circle cx="100" cy="93" r="33" fill="#3E4A33" stroke="#2A331F" stroke-width="2.5"/><circle cx="100" cy="93" r="22" fill="#4A5A3D"/><path d="M100 72v42M79 93h42" stroke="#2A331F" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="93" r="6.5" fill="#20281A"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">Ø ~12 СМ · ХРЕСТОВИНА ЗВЕРХУ</text></svg>' },
+{ id:'ozm', cat:'mine', name:'ОЗМ-72 «Відьма»', sub:'Вистрибуюча осколкова міна: підскакує та розсипає осколки на висоті.',
+  look:'Металевий циліндр, що стирчить із ґрунту на кілька сантиметрів, зверху — датчик із вусиками. Часто іржавий, малопомітний у траві.',
+  where:'Мінні поля, краї лісосмуг, узбіччя, покинуті позиції. Може встановлюватися групами на великій площі.',
+  danger:'При зачіпанні вистрибує приблизно на метр і вибухає в повітрі, розкидаючи близько 2400 осколків. Радіус ураження — десятки метрів: ховатися «за кущем» марно.',
+  tip:'Побачив циліндр із «вусиками» — не наближайся взагалі. Відходь своїми слідами щонайменше на 100 м.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<path d="M100 88V44" stroke="#D7263D" stroke-width="2" stroke-dasharray="5 5"/><g stroke="#D7263D" stroke-width="2.5" stroke-linecap="round"><path d="M100 30v-8M100 52v-6M86 36l-6-5M114 36l6-5M86 46l-7 3M114 46l7 3"/></g><circle cx="100" cy="41" r="6" fill="#D7263D"/><rect x="85" y="86" width="30" height="30" rx="5" fill="#5B6B4A" stroke="#3B452E" stroke-width="2.5"/><path d="M92 86v-10M100 86v-13M108 86v-10" stroke="#3B452E" stroke-width="3" stroke-linecap="round"/><path d="M78 116h44" stroke="#8F8468" stroke-width="3" stroke-linecap="round"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ВИБУХАЄ У ПОВІТРІ · ~2400 ОСКОЛКІВ</text></svg>' },
+{ id:'mon', cat:'mine', name:'МОН-50', sub:'Осколковий боєприпас спрямованої дії — «б’є» снопом осколків в один бік.',
+  look:'Вигнута прямокутна «коробочка» зеленого або коричневого кольору на двох ніжках чи кріпленні. На корпусі буває напис «ОБЕРЕЖНО! МІНА». Може маскуватися в кущах.',
+  where:'Кріпиться на деревах, кілках, штативах уздовж стежок і підходів; часто керується дротом або датчиками.',
+  danger:'Спрямовує сотні осколків у сектор шириною десятки метрів на дальність до ~50 м. Опинитися перед нею — смертельно небезпечно.',
+  tip:'«Коробочка на ніжках» у кущах — не підходь і не ставай перед нею. Обережно відійди тим самим шляхом.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<g stroke="#D7263D" stroke-width="2" stroke-dasharray="4 5"><path d="M62 86 20 62M60 92 14 92M62 98 20 120"/></g><path d="M62 74Q100 62 142 74L142 102Q100 90 62 102Z" fill="#5F6F4C" stroke="#3B452E" stroke-width="2.5"/><path d="M74 100v16M128 100v16" stroke="#3B452E" stroke-width="4" stroke-linecap="round"/><text x="102" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" font-weight="700" fill="#FBEAC7">МІНА</text><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">СЕКТОР УРАЖЕННЯ — ДО ~50 М</text></svg>' },
+{ id:'tm', cat:'mine', name:'ТМ-62', sub:'Протитанкова міна-«шайба». Для людини не менш смертельна, ніж для техніки.',
+  look:'Велика кругла «шайба» діаметром близько 32 см, металева або пластикова, зеленого/коричневого кольору, з центральним гніздом підривника та ручкою-дугою.',
+  where:'Дороги, ґрунтовки, узбіччя, обочини, в’їзди у двори; часто присипана ґрунтом чи листям.',
+  danger:'Номінально спрацьовує від великої ваги, але ворог встановлює чутливі підривники та пастки під корпус. Крок поруч або спроба зсунути — детонація.',
+  tip:'Велика «шайба» на дорозі — не обходь її навмання: відійди своїми слідами, попереди водіїв і повідом 101/102.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<circle cx="100" cy="90" r="52" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><ellipse cx="100" cy="98" rx="50" ry="15" fill="#576442" opacity=".6"/><path d="M50 82v14M150 82v14" stroke="#4C5A2B" stroke-width="2.5"/><ellipse cx="100" cy="96" rx="50" ry="15" fill="#66754F" stroke="#4C5A2B" stroke-width="2.5"/><rect x="50" y="80" width="100" height="16" fill="#66754F"/><ellipse cx="100" cy="80" rx="50" ry="15" fill="#7C8B60" stroke="#4C5A2B" stroke-width="2.5"/><circle cx="100" cy="80" r="10" fill="#4C5A2B"/><path d="M64 74q-8 6 0 12M136 74q8 6 0 12" fill="none" stroke="#4C5A2B" stroke-width="3"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">Ø ~32 СМ · ПАСТКИ ПІД КОРПУСОМ</text></svg>' },
+{ id:'shells', cat:'ammo', name:'Снаряди та мінометні міни', sub:'Нерозірвані артилерійські снаряди й міни — «іржавий метал», що чекає роками.',
+  look:'Циліндри та краплеподібні корпуси завдовжки 10–50 см, часто іржаві, з кільцями-поясками або хвостовими стабілізаторами. Можуть стирчати з ґрунту під кутом.',
+  where:'Поля, городи, лісосмуги, двори та дахи після обстрілів; місця колишніх боїв.',
+  danger:'Вибухають від удару, тертя, розпилювання, нагрівання чи спроби «розібрати на метал». Вік іржі не зменшує небезпеку — підривники стають нестабільними.',
+  tip:'Здаєш металобрухт? Ніколи не здавай «схожі на снаряд» предмети. Побачив — відійди та повідом 101.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<g transform="rotate(-16 86 96)"><rect x="56" y="87" width="58" height="19" rx="9" fill="#8A6B4A" stroke="#5F4A32" stroke-width="2.5"/><path d="M114 87Q136 96.5 114 106Z" fill="#6E5238"/><rect x="63" y="87" width="6" height="19" fill="#C89B5A"/><circle cx="82" cy="93" r="2.5" fill="#5F4A32"/><circle cx="96" cy="101" r="2" fill="#5F4A32"/></g><g transform="translate(152 98)"><path d="M0-26Q11-12 11 2Q11 16 0 18Q-11 16-11 2Q-11-12 0-26Z" fill="#6E7A5A" stroke="#49523C" stroke-width="2.5"/><path d="M-9 16l-6 8M9 16l6 8M0 18v9" stroke="#49523C" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="92" r="55" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ІРЖАВІ ≠ БЕЗПЕЧНІ</text></svg>' },
+{ id:'cluster', cat:'ammo', name:'Касетні суббоєприпаси', sub:'Маленькі «циліндрики» зі стрічкою — найпідступніші залишки касетних обстрілів.',
+  look:'Невеликі металеві циліндрики 4–10 см, часто з кільцем або тканинною стрічкою-стабілізатором. Схожі на «деталі», «іграшки» чи побутові дрібниці.',
+  where:'Розкидані по великих площах після касетних ударів: двори, дитячі майданчики, поля, дороги. Значна частина не вибухає одразу.',
+  danger:'Надзвичайно чутливі: здетонують від найменшого дотику, піднімання чи струшування. Саме тому їх найчастіше підбирають діти.',
+  tip:'Правило для дітей: будь-який незнайомий металевий «циліндрик» — не чіпати, відійти, сказати дорослим.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<g transform="translate(66 96) rotate(-10)"><rect x="-9" y="-13" width="18" height="26" rx="7" fill="#7A6A45" stroke="#57492E" stroke-width="2.5"/><path d="M0-13q-2-10 6-14" fill="none" stroke="#B7A468" stroke-width="3.5"/></g><g transform="translate(108 102) rotate(14)"><rect x="-9" y="-13" width="18" height="26" rx="7" fill="#8A7850" stroke="#57492E" stroke-width="2.5"/><circle cx="0" cy="-16" r="4.5" fill="none" stroke="#57492E" stroke-width="2.5"/></g><g transform="translate(146 92) rotate(-22)"><rect x="-8" y="-11" width="16" height="22" rx="6" fill="#6E5F3E" stroke="#57492E" stroke-width="2.5"/><path d="M0-11q4-8 12-8" fill="none" stroke="#B7A468" stroke-width="3.5"/></g><circle cx="106" cy="96" r="48" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ДЕТОНУЮТЬ ВІД НАЙМЕНШОГО ДОТИКУ</text></svg>' },
+{ id:'bomb', cat:'ammo', name:'Авіабомби та ракети', sub:'Великі нерозірвані боєприпаси: зона евакуації може сягати кілометрів.',
+  look:'Великі корпуси від пів метра, часто частково занурені в ґрунт під кутом, з хвостовими стабілізаторами. Навколо — вирва та розкидана земля.',
+  where:'Місця авіаударів і ракетних атак: квартали, поля, промзони. Іноді «ховаються» під завалами.',
+  danger:'Потужність така, що безпечна відстань — сотні метрів і більше (для окремих бомб — понад кілометр). Самостійно оцінити ризик неможливо.',
+  tip:'Побачив великий боєприпас або вирву з ним — відходь якомога далі своїми слідами, попереджай людей, 101.',
+  svg:'<svg viewBox="0 0 200 140"><ellipse cx="100" cy="112" rx="82" ry="13" fill="#E9E1CF"/><ellipse cx="112" cy="104" rx="52" ry="12" fill="#D8CBB0"/><g transform="rotate(24 112 92)"><ellipse cx="112" cy="92" rx="44" ry="17" fill="#5E6657" stroke="#3E4438" stroke-width="2.5"/><path d="M152 84l16-8v28l-16-8Z" fill="#3E4438"/><path d="M70 92q-8 0-10 0" stroke="#3E4438" stroke-width="3"/><circle cx="94" cy="86" r="3" fill="#8A6B4A"/></g><rect x="0" y="102" width="200" height="38" fill="#E9E1CF" opacity=".85"/><path d="M30 60Q100 18 176 56" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><text x="100" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="700" fill="#A81B2E">ЕВАКУАЦІЯ — 1+ КМ</text><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ВІДСТАНЬ ВИЗНАЧАЮТЬ ЛИШЕ ФАХІВЦІ</text></svg>' },
+{ id:'gren', cat:'ammo', name:'Гранати та постріли ВОГ', sub:'«Лимонки», «яйця» і маленькі постріли до гранатометів — часто як «сувеніри».',
+  look:'Ф-1 — ребристий овал («лимонка»), РГД-5 — гладке «яйце», ВОГ-25/30 — маленький циліндрик ~11 см. Іржаві, з кільцями чи ковпачками, іноді без запалів.',
+  where:'Покинуті позиції, будівлі, рюкзаки, ринки «військових сувенірів», городи після боїв.',
+  danger:'Запали з роками деградують: граната може спрацювати від струшування або «саме собою». Навіть «без запалу» корпус містить вибухівку.',
+  tip:'Жодних «сувенірів» із війни. Побачив гранату — не бери до рук, відійди, повідом 101.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<g transform="translate(72 94)"><ellipse cx="0" cy="4" rx="19" ry="24" fill="#4E5A3A" stroke="#333D26" stroke-width="2.5"/><path d="M-17-4h34M-18 6h36M-8-18v44M8-18v44" stroke="#333D26" stroke-width="2"/><rect x="-6" y="-27" width="12" height="9" rx="2" fill="#333D26"/><circle cx="12" cy="-25" r="4.5" fill="none" stroke="#333D26" stroke-width="2.5"/></g><g transform="translate(122 100)"><ellipse cx="0" cy="2" rx="15" ry="20" fill="#6C7F3E" stroke="#4C5A2B" stroke-width="2.5"/><rect x="-5" y="-23" width="10" height="8" rx="2" fill="#4C5A2B"/></g><g transform="translate(158 106) rotate(12)"><rect x="-6" y="-12" width="12" height="24" rx="5" fill="#8A7850" stroke="#57492E" stroke-width="2.2"/></g><circle cx="106" cy="96" r="52" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">«СУВЕНІР» = ВИБУХІВКА</text></svg>' },
+{ id:'trip', cat:'trap', name:'Розтяжки', sub:'Майже невидимий дріт чи волосінь, що запускає вибух при зачіпанні.',
+  look:'Тонкий дріт, волосінь або нитка на висоті кількох сантиметрів над землею між кілками, кущами, деревами. У траві чи сутінках практично непомітна.',
+  where:'Стежки, проходи в посадках, дверні отвори, городи, підходи до покинутої техніки.',
+  danger:'Зачіпив ногою — підривник спрацьовує миттєво. Розтяжки часто ставлять у парі з осколковими мінами, щоб уразити кількох людей.',
+  tip:'Незнайомі стежки — не ходи. Дивишся під ноги й на 2–3 м уперед. Помітив дріт — завмри та відійди своїми слідами.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<path d="M40 116V82M160 116V82" stroke="#6B5B41" stroke-width="5" stroke-linecap="round"/><path d="M40 96H160" stroke="#9AA0A6" stroke-width="1.6"/><path d="M40 96H160" stroke="#D7263D" stroke-width="2.4" stroke-dasharray="5 6"/><g stroke="#7FA65A" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M84 118q3-16 0-24M94 118q-4-14-1-22M104 118q3-15 0-22M114 118q-4-13-1-20"/></g><rect x="152" y="88" width="16" height="12" rx="3" fill="#5B6B4A" stroke="#3B452E" stroke-width="2"/><g transform="translate(100 52)"><path d="M-14 0s5-9 14-9 14 9 14 9-5 9-14 9-14-9-14-9Z" fill="none" stroke="#14599A" stroke-width="2.2"/><circle r="3.5" fill="#14599A"/></g><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ДРІТ НА ВИСОТІ 5–20 СМ</text></svg>' },
+{ id:'booby', cat:'trap', name:'Міни-пастки та заміновані речі', sub:'Телефони, іграшки, гаманці, двері й техніка можуть бути пастками.',
+  look:'Звичайні речі в незвичних місцях: телефон посеред стежки, іграшка на кілку, свіжий скотч, дротики біля дверей, залишений рюкзак. Будь-яка «знахідка» може мати розтяжку.',
+  where:'Покинуті будинки й квартири, техніка, речі на видимих місцях, двері, колодязі, «подарунки» біля доріг.',
+  danger:'Піднімання, відчинення, пересування предмета замикає коло підривника. Ворог навмисно розраховує на цікавість і звичні рухи.',
+  tip:'Не підбирай нічого «цікавого». Не відчиняй двері покинутих будівель. Правило одне: не чіпай — відійди — 101.',
+  svg:'<svg viewBox="0 0 200 140">'+GROUND+'<g transform="translate(88 92)"><rect x="-14" y="-22" width="28" height="46" rx="6" fill="#212B36"/><rect x="-10" y="-16" width="20" height="32" rx="3" fill="#4A5A6E"/><circle cx="0" cy="20" r="2" fill="#5A6472"/></g><path d="M88 116q20 10 44 2" fill="none" stroke="#D7263D" stroke-width="1.8"/><path d="M132 118v-12" stroke="#6B5B41" stroke-width="4" stroke-linecap="round"/><g transform="translate(50 106)"><circle r="13" fill="#D7263D"/><path d="M-13 0a13 13 0 0 1 26 0" fill="#F6A81C"/><path d="M-13 0h26" stroke="#FFFDF7" stroke-width="2.5"/></g><circle cx="92" cy="96" r="52" fill="none" stroke="#D7263D" stroke-width="2" stroke-dasharray="6 6"/><path d="M60 62 124 130" stroke="#D7263D" stroke-width="4" stroke-linecap="round" opacity=".85"/><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">РІЧ НЕ НА СВІЄМУ МІСЦІ = ПАСТКА</text></svg>' },
+{ id:'marks', cat:'sign', name:'Ознаки замінування', sub:'Свіжа земля, кілки, стрічки, дроти та знаки «МІНИ» — територія небезпечна.',
+  look:'Свіжі насипи й ямки, сліди викопування, кілки та яскраві стрічки, шматки дроту, купи каміння, таблички «МІНИ», покинута техніка, стежки, що раптово обриваються.',
+  where:'Узбіччя, посадки, поля, береги, околиці населених пунктів, території колишніх позицій.',
+  danger:'Ознаки означають: тут уже працювали сапери ворогу або триває замінування. Поруч можуть бути міни, розтяжки та нерозірвані боєприпаси.',
+  tip:'Побачив ознаки — не заходь і не «зрізуй кут». Розвернись своїми слідами, попередь інших, повідом 101/102.',
+  svg:'<svg viewBox="0 0 200 140"><ellipse cx="100" cy="119" rx="84" ry="11" fill="#E9E1CF"/><g transform="translate(56 78)"><path d="M0-30 26 14H-26Z" fill="#FFFDF7" stroke="#D7263D" stroke-width="6" stroke-linejoin="round"/><rect x="-2.5" y="-16" width="5" height="13" rx="2.5" fill="#D7263D"/><circle cx="0" cy="6" r="2.6" fill="#D7263D"/><path d="M0 14v28" stroke="#6B5B41" stroke-width="5"/><text x="0" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#A81B2E">МІНИ</text></g><path d="M104 112v-26M156 112v-26" stroke="#6B5B41" stroke-width="4.5" stroke-linecap="round"/><path d="M104 90h52" stroke="#D7263D" stroke-width="7"/><path d="M104 90h52" stroke="#FFFDF7" stroke-width="7" stroke-dasharray="8 8"/><path d="M118 116q10-12 26-2" fill="#D8CBB0" stroke="#B9AC8C" stroke-width="2"/><path d="M126 108l6-8M136 108l-6-8" stroke="#8F8468" stroke-width="2.5" stroke-linecap="round"/><g fill="#8F8468"><circle cx="24" cy="126" r="2.4"/><circle cx="34" cy="130" r="2.4"/><circle cx="46" cy="127" r="2.4"/></g><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6472">ОЗНАКИ = НЕ ЗАХОДЬ</text></svg>' }
+];
+
+/* ================= КАТАЛОГ: РЕНДЕР ================= */
+const typesState = { cat:'all', q:'' };
+let view = ITEMS.slice();
+function renderTypes(){
+  const q = typesState.q.trim().toLowerCase();
+  view = ITEMS.filter(it => (typesState.cat==='all' || it.cat===typesState.cat) &&
+    (!q || (it.name+' '+it.sub+' '+it.look+' '+it.where).toLowerCase().includes(q)));
+  const grid = $('#typesGrid');
+  grid.innerHTML = view.map((it,i)=>{
+    const c = CATS[it.cat];
+    return '<button type="button" class="tcard '+c.tc+'" data-id="'+it.id+'" style="--d:'+(i*55)+'ms" aria-haspopup="dialog">'
+      + '<span class="art '+c.art+'">'+it.svg+'<span class="chip '+c.chip+'">'+c.label+'</span></span>'
+      + '<span class="body"><span class="tt">'+it.name+'</span><span class="sub">'+it.sub+'</span>'
+      + '<span class="more">Детальніше '+icon('arrow')+'</span></span></button>';
+  }).join('');
+  $('#typesCount').textContent = 'Показано ' + view.length + ' із ' + ITEMS.length;
+  $('#typesEmpty').classList.toggle('show', view.length===0);
+}
+$('#typesGrid').addEventListener('click', e=>{
+  const card = e.target.closest('.tcard');
+  if(!card) return;
+  const idx = view.findIndex(it=>it.id===card.dataset.id);
+  if(idx>-1) openModal(idx);
+});
+$$('.filter-pill').forEach(p=>p.addEventListener('click', ()=>{
+  $$('.filter-pill').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');
+  typesState.cat = p.dataset.cat;
+  renderTypes();
+}));
+let searchT;
+$('#typesSearch').addEventListener('input', e=>{
+  clearTimeout(searchT);
+  searchT = setTimeout(()=>{ typesState.q = e.target.value; renderTypes(); }, 120);
+});
+$('#emptyReset').addEventListener('click', ()=>{
+  typesState.q=''; typesState.cat='all';
+  $('#typesSearch').value='';
+  $$('.filter-pill').forEach(x=>x.classList.toggle('active', x.dataset.cat==='all'));
+  renderTypes();
+});
+
+/* ================= МОДАЛКА ================= */
+const modal = $('#modal'), panel = $('#modalPanel');
+let mIdx = 0, lastFocus = null;
+function fillModal(){
+  const it = view[mIdx], c = CATS[it.cat];
+  $('#modalCat').className = 'chip '+c.chip;
+  $('#modalCat').textContent = c.label;
+  $('#modalTitle').textContent = it.name;
+  $('#modalBody').innerHTML =
+    '<div class="modal-art '+c.art+'">'+it.svg+'</div>'
+    + '<div class="mfact"><span class="mf-ic" style="background:var(--blue-soft);color:var(--blue-deep)">'+icon('eye')+'</span><div><b>Як виглядає</b><p>'+it.look+'</p></div></div>'
+    + '<div class="mfact"><span class="mf-ic" style="background:var(--amber-soft);color:var(--amber-deep)">'+icon('map')+'</span><div><b>Де трапляється</b><p>'+it.where+'</p></div></div>'
+    + '<div class="mfact"><span class="mf-ic" style="background:var(--red-soft);color:var(--red)">'+icon('alert')+'</span><div><b>Головна небезпека</b><p>'+it.danger+'</p></div></div>'
+    + '<div class="mfact"><span class="mf-ic" style="background:var(--green-soft);color:var(--green-deep)">'+icon('shield')+'</span><div><b>Що робити</b><p>'+it.tip+'</p></div></div>'
+    + '<div class="modal-rule"><span class="hz"></span><span>НЕ ПІДХОДЬ · НЕ ЧІПАЙ · ВІДІЙДИ · 101</span><a href="#algorithm" id="modalAlgoLink">До алгоритму →</a></div>';
+  $('#modalAlgoLink').addEventListener('click', closeModal);
+  panel.scrollTop = 0;
+}
+function openModal(idx){
+  mIdx = idx; lastFocus = document.activeElement;
+  fillModal();
+  modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  $('#modalClose').focus();
 }
-
-function closeMineModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
+function closeModal(){
+  modal.classList.remove('open');
   document.body.style.overflow = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
+function mStep(d){ if(!view.length) return; mIdx = (mIdx + d + view.length) % view.length; fillModal(); }
+$('#modalClose').addEventListener('click', closeModal);
+$('#modalScrim').addEventListener('click', closeModal);
+$('#modalPrev').addEventListener('click', ()=>mStep(-1));
+$('#modalNext').addEventListener('click', ()=>mStep(1));
+modal.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeModal();
+  else if(e.key==='ArrowLeft') mStep(-1);
+  else if(e.key==='ArrowRight') mStep(1);
+  else if(e.key==='Tab'){
+    const f = panel.querySelectorAll('button, a[href]');
+    if(!f.length) return;
+    const first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
 
-function closeModalClick(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeMineModal();
+/* ================= ПРАВИЛА ================= */
+const RULES = [
+  {id:'r1', type:'never', icon:'hand', x:'slash', title:'Не торкайся знахідок', text:'Не чіпай, не пересувай, не розбирай і не накривай підозрілі предмети — навіть іржаві та «дуже старі». Для підривника не існує обережного дотику.'},
+  {id:'r2', type:'never', icon:'camera', x:'slash', title:'Жодних фото зблизька', text:'Знімок не вартий життя. Якщо фіксуєш знахідку для рятувальників — лише з безпечної відстані, не наближаючись ні на крок.'},
+  {id:'r3', type:'never', icon:'phone', x:'slash', title:'Не телефонуй біля предмета', text:'Радіосигнал може активувати радіокерований підривник. Спершу відійди щонайменше на 100 м — і лише тоді телефонуй 101.'},
+  {id:'r4', type:'never', icon:'fire', x:'slash', title:'Ніякого вогню й земляних робіт', text:'Не розпалюй багаття, не копай, не коси траву і не збирай металобрухт у незнайомих місцях: вибухівка реагує на удар, тертя та нагрівання.'},
+  {id:'r5', type:'never', icon:'house', x:'slash', title:'Оминай покинуті місця', text:'Не заходь у покинуті будівлі, окопи, посадки та на узбіччя, які не підтверджені як очищені. Двері й речі всередині можуть бути заміновані.'},
+  {id:'r6', type:'never', icon:'gift', x:'slash', title:'Не підбирай «цікаві» речі', text:'Іграшки, телефони, гаманці, «сувеніри» з війни — усе, що лежить не на своєму місці, може бути пасткою. Цікавість тут смертельна.'},
+  {id:'r7', type:'always', icon:'road', title:'Лише перевірені маршрути', text:'Пересувайся асфальтованими та офіційно очищеними дорогами, знайомими перевіреними стежками. «Зрізати кут» через поле — найгірша ідея.'},
+  {id:'r8', type:'always', icon:'eye', title:'Дивись під ноги і вперед', text:'Скануй землю під ногами та на 2–3 метри вперед: у траві, листі й снігу міни та розтяжки майже непомітні. У сутінках користуйся ліхтариком.'},
+  {id:'r9', type:'always', icon:'mega', title:'Попереджай інших', text:'Помітив небезпечне місце — голосом зупини людей, які йдуть туди, та повідом 101/102. Один твій дзвінок може врятувати кількох.'},
+  {id:'r10', type:'always', icon:'kids', title:'Навчи дітей', text:'Правило для дитини: «Побачив — не чіпай — відійди — скажи дорослим». Поясни, що «пелюстки» й «циліндрики» — не іграшки.'},
+  {id:'r11', type:'always', icon:'map', title:'Слідкуй за офіційною інформацією', text:'Перевіряй повідомлення ДСНС та місцевої влади про заміновані й очищені території. Сумніваєшся в предметі — вважай його небезпечним.'}
+];
+let learned = new Set(store.get('mb_rules', []));
+let ruleFilter = 'all';
+function renderRules(){
+  const list = RULES.filter(r=>ruleFilter==='all'||r.type===ruleFilter);
+  $('#rulesList').innerHTML = list.map((r,i)=>
+    '<div class="rule '+r.type+(learned.has(r.id)?' learned':'')+'" style="--d:'+(i*45)+'ms">'
+    + '<span class="r-ic">'+icon(r.icon, r.x)+'</span>'
+    + '<div><h3><span class="tag">'+(r.type==='never'?'НІКОЛИ':'ЗАВЖДИ')+'</span>'+r.title+'</h3><p>'+r.text+'</p></div>'
+    + '<button type="button" class="rule-learn'+(learned.has(r.id)?' on':'')+'" data-id="'+r.id+'" aria-pressed="'+learned.has(r.id)+'">'+icon('check')+(learned.has(r.id)?'Засвоєно':'Засвоїв')+'</button>'
+    + '</div>').join('');
+  updateRuleProgress();
 }
-
-function renderRules() {
-  document.getElementById('rulesGrid').innerHTML = rulesData.map(r => `
-    <div class="rule-card">
-      <div class="rule-num">${r.num}</div>
-      <div class="rule-icon">${r.icon}</div>
-      <div class="rule-title">${r.title}</div>
-      <p class="rule-text">${r.text}</p>
-    </div>
-  `).join('');
+function updateRuleProgress(){
+  const n = learned.size, total = RULES.length;
+  $('#rulesProgressText').textContent = n + ' / ' + total;
+  $('#rulesProgressFill').style.width = (n/total*100) + '%';
+  const st = $('#rulesStatus');
+  if(n===0) st.textContent = 'Почни з правил «НІКОЛИ» — вони рятують життя найчастіше.';
+  else if(n<6) st.textContent = 'Гарний початок! «НІКОЛИ» — фундамент безпеки.';
+  else if(n<total) st.textContent = 'Більшість правил засвоєно. Залишилось зовсім трохи!';
+  else st.textContent = 'Усі 11 правил засвоєно. Тепер закріпи знання тестом!';
+  $('#rulesQuizCta').classList.toggle('show', n===total);
 }
+$('#rulesList').addEventListener('click', e=>{
+  const btn = e.target.closest('.rule-learn');
+  if(!btn) return;
+  const id = btn.dataset.id;
+  const before = learned.size;
+  if(learned.has(id)) learned.delete(id); else learned.add(id);
+  store.set('mb_rules', Array.from(learned));
+  const card = btn.closest('.rule');
+  card.classList.toggle('learned', learned.has(id));
+  btn.classList.toggle('on', learned.has(id));
+  btn.setAttribute('aria-pressed', learned.has(id));
+  btn.innerHTML = icon('check') + (learned.has(id)?'Засвоєно':'Засвоїв');
+  updateRuleProgress();
+  if(before < RULES.length && learned.size === RULES.length) toast('Пам’ятку засвоєно! Переходь до тесту 🎓');
+});
+$$('.rule-pill').forEach(p=>p.addEventListener('click', ()=>{
+  $$('.rule-pill').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');
+  ruleFilter = p.dataset.rtype;
+  renderRules();
+}));
 
-function renderQuiz() {
-  if (currentQuestion >= quizData.length) { showResult(); return; }
-  const q = quizData[currentQuestion];
-  answered = false;
-  const letters = ['А','Б','В','Г'];
-  document.getElementById('quizProgress').innerHTML = quizData.map((_,i) =>
-    `<div class="progress-dot ${i<currentQuestion?'done':i===currentQuestion?'current':''}"></div>`).join('');
-  document.getElementById('questionNum').textContent = `// ПИТАННЯ ${currentQuestion+1} З ${quizData.length}`;
-  document.getElementById('questionText').textContent = q.q;
-  document.getElementById('quizOptions').innerHTML = q.options.map((opt,i) =>
-    `<button class="quiz-option" onclick="selectAnswer(${i})"><span class="option-letter">${letters[i]}</span>${opt}</button>`).join('');
-  const fb = document.getElementById('quizFeedback');
-  fb.className = 'quiz-feedback'; fb.textContent = '';
-  document.getElementById('nextBtn').style.display = 'none';
-  document.getElementById('scoreDisplay').textContent = score;
-}
-
-function selectAnswer(idx) {
-  if (answered) return;
-  answered = true;
-  const q = quizData[currentQuestion];
-  const opts = document.querySelectorAll('.quiz-option');
-  opts.forEach(o => o.disabled = true);
-  opts[q.correct].classList.add('correct');
-  if (idx !== q.correct) opts[idx].classList.add('wrong');
-  else score++;
-  const fb = document.getElementById('quizFeedback');
-  fb.textContent = q.feedback;
-  fb.className = `quiz-feedback show ${idx===q.correct?'correct-fb':'wrong-fb'}`;
-  document.getElementById('scoreDisplay').textContent = score;
-  document.getElementById('nextBtn').style.display = 'block';
-}
-
-function nextQuestion() { currentQuestion++; renderQuiz(); }
-
-function showResult() {
-  document.getElementById('quizMain').style.display = 'none';
-  document.getElementById('quizResult').classList.add('show');
-  const pct = Math.round(score/quizData.length*100);
-  document.getElementById('finalScore').textContent = `${score}/${quizData.length}`;
-  document.getElementById('resultLabel').textContent =
-    pct>=90 ? '🏆 Відмінно! Ви добре знаєте правила мінної безпеки.' :
-    pct>=70 ? '✅ Добре! Але повторіть матеріал ще раз.' :
-    pct>=50 ? '⚠️ Задовільно. Прочитайте всі правила уважно.' :
-    '❌ Недостатньо. Ваше життя залежить від цих знань — вивчіть їх!';
-}
-
-function restartQuiz() {
-  currentQuestion = 0; score = 0; answered = false;
-  document.getElementById('quizMain').style.display = 'block';
-  document.getElementById('quizResult').classList.remove('show');
-  renderQuiz();
-}
-
-function renderField() {
-  const scene = document.getElementById('fieldScene');
-  fieldItems.forEach(item => {
-    const el = document.createElement('div');
-    el.className = 'field-item';
-    el.style.cssText = `left:${item.x}%;top:${item.y}%`;
-    el.innerHTML = `<span class="item-icon">${item.icon}</span>
-      <div class="item-tooltip"><div class="tip-name">${item.name}</div><div>${item.desc}</div></div>`;
-    scene.appendChild(el);
+/* ================= АЛГОРИТМ ================= */
+const STEPS = [
+  {short:'Зупинись', title:'Зупинись і не панікуй', pos:[312,236], dist:'0 м — ти надто близько!', dcls:'d-red',
+   text:'Побачив підозрілий предмет — негайно зупинись. Не роби жодного кроку вперед і не панікуй. Спокійно оціни, де ти стоїш і яким шляхом сюди прийшов.',
+   tip:'info', tiptext:'Паніка змушує бігти — а бігти тут найнебезпечніше. Глибокий вдих, і жодного різкого руху.'},
+  {short:'Не чіпай', title:'Не підходь і не чіпай', pos:[312,236], dist:'0 м — не наближайся!', dcls:'d-red',
+   text:'Не наближайся, не торкайся, не пересувай і не накривай предмет. Не кидай у нього нічого. Навіть іржаві «знахідки» залишаються смертельно небезпечними.',
+   tip:'danger', tiptext:'Для підривника не існує «обережного» дотику. Спроба перекласти палкою — теж детонація.'},
+  {short:'Попередь', title:'Попередь інших голосом', pos:[312,236], dist:'0 м — попередь людей!', dcls:'d-red',
+   text:'Голосом, не підходячи, зупини людей поруч: «Стій! Небезпечно!». Не дозволяй нікому йти в бік предмета — дітям і тваринам особливо.',
+   tip:'info', tiptext:'Кричи гучно й чітко: «Стій! Міни! Небезпечно!» — попередь усіх, хто наближається.'},
+  {short:'Відійди', title:'Відійди власними слідами', pos:[150,310], dist:'відходиш… ціль ≥100 м', dcls:'d-amber',
+   text:'Повільно відступай назад своїми ж слідами — тим самим шляхом, яким прийшов. Відійди щонайменше на 100 метрів; від великих боєприпасів — ще далі.',
+   tip:'warning', tiptext:'Ступай слід у слід. Не зрізай кутів і не біжи: поруч можуть бути інші міни та розтяжки.'},
+  {short:'Повідом', title:'Познач і повідом 101', pos:[105,345], dist:'≥100 м — безпечна відстань', dcls:'d-green',
+   text:'З безпечної відстані, за можливості, познач орієнтир поблизу (яскрава стрічка на кущі — не біля предмета!). Зателефонуй 101 або 102 і чітко опиши знахідку та місце.',
+   tip:'info', tiptext:'101 — ДСНС, 102 — поліція. Телефонуй лише з безпечної відстані: радіосигнал біля предмета небезпечний.'},
+  {short:'Чекай', title:'Дочекайся фахівців', pos:[105,345], dist:'≥100 м — чекай ДСНС', dcls:'d-green',
+   text:'Залишайся на безпечній відстані та не пускай інших. Зустрінь рятувальників, покажи напрямок до предмета і передай усю відому інформацію.',
+   tip:'success', tiptext:'Не повертайся до предмета, навіть якщо «нічого не сталося». Знешкодження — робота саперів.'}
+];
+const FEATS = [
+  {id:'fShout', on:s=>s===2},
+  {id:'fStop', on:s=>s>=2},
+  {id:'fTrail', on:s=>s>=3},
+  {id:'fFlag', on:s=>s>=4},
+  {id:'fPhone', on:s=>s>=4},
+  {id:'fRescue', on:s=>s>=5}
+];
+let step = 0, completed = false;
+const rail = $('#algoRail');
+rail.innerHTML = STEPS.map((s,i)=>
+  '<button type="button" class="rail-node" data-step="'+i+'" role="tab" aria-label="Крок '+(i+1)+': '+s.title+'"><span class="rn">'+(i+1)+'</span><span class="rl">'+s.short+'</span></button>').join('');
+function renderStep(anim){
+  const s = STEPS[step];
+  $('#stepNum').textContent = 'КРОК ' + (step+1) + ' / ' + STEPS.length;
+  $('#stepTitle').textContent = s.title;
+  $('#stepText').textContent = s.text;
+  const tip = $('#stepTip');
+  tip.className = 'step-tip tip-' + s.tip;
+  $('#stepTipText').textContent = s.tiptext;
+  $('#btnPrev').disabled = step===0;
+  $('#btnNext').innerHTML = step===STEPS.length-1 ? 'Завершити ✓' : 'Далі →';
+  $('#stepBody').style.display = '';
+  $('#algoDone').classList.remove('show');
+  if(anim){
+    const b = $('#stepBody');
+    b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
+  }
+  const walker = $('#walker');
+  walker.style.transform = 'translate(' + s.pos[0] + 'px,' + s.pos[1] + 'px)';
+  const dist = $('#mapDist');
+  dist.textContent = s.dist;
+  dist.className = 'map-dist ' + s.dcls;
+  FEATS.forEach(f=>{ const el = document.getElementById(f.id); if(el) el.classList.toggle('on', f.on(step)); });
+  $('#mapWrap').classList.remove('done');
+  $$('.rail-node').forEach((n,i)=>{
+    n.classList.toggle('active', i===step && !completed);
+    n.classList.toggle('done', completed || i<step);
+    n.setAttribute('aria-selected', i===step);
   });
 }
+function goStep(i){
+  completed = false;
+  step = Math.max(0, Math.min(STEPS.length-1, i));
+  renderStep(true);
+}
+function completeScenario(){
+  completed = true;
+  $('#stepBody').style.display = 'none';
+  $('#algoDone').classList.add('show');
+  $('#mapWrap').classList.add('done');
+  $('#btnNext').innerHTML = 'Ще раз ↺';
+  $('#btnPrev').disabled = false;
+  $$('.rail-node').forEach(n=>{ n.classList.add('done'); n.classList.remove('active'); });
+  toast('Сценарій завершено — ти знаєш алгоритм!');
+}
+rail.addEventListener('click', e=>{
+  const n = e.target.closest('.rail-node');
+  if(n) goStep(+n.dataset.step);
+});
+$('#btnPrev').addEventListener('click', ()=>{ if(completed){ goStep(STEPS.length-1); } else goStep(step-1); });
+$('#btnNext').addEventListener('click', ()=>{
+  if(completed){ goStep(0); return; }
+  if(step===STEPS.length-1) completeScenario(); else goStep(step+1);
+});
+$('#btnReset').addEventListener('click', ()=>goStep(0));
+$('#doneRestart').addEventListener('click', ()=>goStep(0));
+const mapWrap = $('#mapWrap');
+mapWrap.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'){ e.preventDefault(); completed ? goStep(0) : (step===STEPS.length-1 ? completeScenario() : goStep(step+1)); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); goStep(step-1); }
+});
+let tx=0, ty=0;
+mapWrap.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+mapWrap.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){
+    if(dx<0){ completed ? goStep(0) : (step===STEPS.length-1 ? completeScenario() : goStep(step+1)); }
+    else goStep(step-1);
+  }
+}, {passive:true});
 
-function scrollToSection(sel) {
-  document.querySelector(sel).scrollIntoView({ behavior: 'smooth' });
+/* ================= МІФИ ================= */
+const MYTHS = [
+  {m:'«Іржавий снаряд уже давно не вибухне»', f:'Вік не зменшує небезпеку. З роками підривники стають нестабільними й чутливішими: «старий» боєприпас може здетонувати від легкого дотику.'},
+  {m:'«Міни бувають лише на полі бою»', f:'Їх знаходять у лісах і посадках, на городах, узбіччях, пляжах, у покинутих будинках і навіть у дитячих дворах після касетних обстрілів.'},
+  {m:'«Протитанкова міна людину не чіпає»', f:'Під корпус часто встановлюють пастки та чутливі підривники. Спроба зсунути «шайбу» — і навіть крок поруч — може стати смертельними.'},
+  {m:'«Якщо дуже обережно, можна перекласти»', f:'«Обережно» не існує для підривника. Будь-який дотик, нахил чи струшування — ризик детонації. Перекладають лише сапери, і то роботами.'}
+];
+const mythsGrid = $('#mythsGrid');
+mythsGrid.innerHTML = MYTHS.map((x,i)=>
+  '<button type="button" class="myth" data-i="'+i+'" aria-pressed="false" aria-label="Міф: '+x.m.replace(/"/g,'&quot;')+'. Натисни, щоб побачити факт." style="--d:'+(i*60)+'ms">'
+  + '<span class="myth-in">'
+  + '<span class="myth-face myth-front"><span class="chip chip-magenta">✗ Міф</span><span class="mt">'+x.m+'</span><span class="myth-hint">'+icon('spark')+'Натисни — дізнайся правду</span></span>'
+  + '<span class="myth-face myth-back"><span class="chip chip-green">✓ Факт</span><span class="mt">'+x.f+'</span><span class="myth-hint">'+icon('check')+'Запам’ятай це</span></span>'
+  + '</span></button>').join('');
+function toggleMyth(b){
+  b.classList.toggle('flip');
+  b.setAttribute('aria-pressed', b.classList.contains('flip') ? 'true' : 'false');
+}
+mythsGrid.addEventListener('click', e=>{
+  const b = e.target.closest('.myth');
+  if(b) toggleMyth(b);
+});
+
+/* ================= ТЕСТ ================= */
+const QUESTIONS = [
+  {tag:'Перші дії', q:'Ти помітив на стежці незнайомий предмет, схожий на гранату. Твої перші дії?',
+   opts:[{t:'Зупинитися, не підходити й не чіпати', ok:true},{t:'Обережно підійти та роздивитися', ok:false},{t:'Перекласти палкою на узбіччя', ok:false},{t:'Сфотографувати зблизька для соцмереж', ok:false}],
+   why:'Правило ДСНС: НЕ ПІДХОДЬ і НЕ ЧІПАЙ. Будь-яке наближення та дотик — ризик детонації.'},
+  {tag:'Відстань', q:'На яку мінімальну відстань слід відійти від підозрілого предмета перед дзвінком?',
+   opts:[{t:'Не менше ніж 100 метрів', ok:true},{t:'Достатньо 5 метрів', ok:false},{t:'10 метрів цілком вистачить', ok:false},{t:'Відстань не має значення', ok:false}],
+   why:'Мінімум 100 м — і лише потім дзвінок. Від великих авіабомб відстань ще більша, її визначають рятувальники.'},
+  {tag:'Служби', q:'За яким номером викликати рятувальників ДСНС?',
+   opts:[{t:'101', ok:true},{t:'103', ok:false},{t:'104', ok:false},{t:'105', ok:false}],
+   why:'101 — ДСНС, 102 — поліція, 103 — швидка, 104 — газова служба. З мобільного також працює 112.'},
+  {tag:'Відхід', q:'Як повертатися назад, якщо ти вже опинився біля предмета?',
+   opts:[{t:'Повільно, своїми ж слідами, тим самим шляхом', ok:true},{t:'Бігти щодуху навпростець', ok:false},{t:'Навмання через траву — так швидше', ok:false},{t:'Стрибками, щоб менше торкатися землі', ok:false}],
+   why:'Ти вже пройшов цим шляхом — він умовно перевірений. Нові кроки можуть натрапити на іншу міну чи розтяжку.'},
+  {tag:'Види ВНП', q:'«Пелюстка» (ПФМ-1) — це…',
+   opts:[{t:'Протипіхотна міна, схожа на листок із крилом', ok:true},{t:'Дитяча іграшка-планер', ok:false},{t:'Деталь збитого дрона', ok:false},{t:'Сигнальна шашка туристів', ok:false}],
+   why:'ПФМ-1 розкидають авіацією та ракетами. Вона маскується під листок і надзвичайно небезпечна для дітей.'},
+  {tag:'Зв’язок', q:'Чи можна телефонувати, стоячи біля знайденого предмета?',
+   opts:[{t:'Ні: спершу відійти щонайменше на 100 м', ok:true},{t:'Так, одразу — час дорогоцінний', ok:false},{t:'Так, якщо говорити тихо', ok:false},{t:'Можна лише надсилати SMS', ok:false}],
+   why:'Радіосигнал телефона чи рації може активувати радіокерований підривник. Спершу відстань — потім дзвінок.'},
+  {tag:'Ознаки', q:'Що з переліку є ознакою замінування території?',
+   opts:[{t:'Свіжі насипи, кілки, стрічки та шматки дроту', ok:true},{t:'Скошена трава на стадіоні', ok:false},{t:'Асфальтована дорога з розміткою', ok:false},{t:'Вивіска магазину', ok:false}],
+   why:'Свіжа земля, кілки, стрічки, дріт, знаки «МІНИ» — сигнал не заходити. Розвертайся своїми слідами та повідом 101.'},
+  {tag:'Дії за інших', q:'Друг хоче підняти «сувенір» — іржаву гранату. Ти…',
+   opts:[{t:'Зупиниш його, відведеш на безпечну відстань і повідомиш 101', ok:true},{t:'Допоможеш обережно підняти', ok:false},{t:'Дозволиш, якщо «запалу не видно»', ok:false},{t:'Спершу сам перевіриш, чи вона порожня', ok:false}],
+   why:'Навіть «без запалу» корпус містить вибухівку, а старі підривники непередбачувані. Твоя наполегливість може врятувати життя.'}
+];
+const quizBox = $('#quizBox');
+const quiz = { i:0, score:0, answers:[], order:[], locked:false };
+const bestKey = 'mb_best';
+function quizIntro(){
+  const best = store.get(bestKey, null);
+  quizBox.innerHTML =
+    '<div class="quiz-intro">'
+    + '<div class="qi-badge">'+icon('shield')+'</div>'
+    + '<h3>8 ситуацій. Чи готовий ти діяти правильно?</h3>'
+    + '<p>Питання за матеріалом посібника: перші дії, відстані, служби, види загроз. Помилки одразу пояснюються — це тренажер, а не іспит.</p>'
+    + '<div class="quiz-meta"><span class="chip chip-violet">8 питань</span><span class="chip chip-orange">≈ 2 хвилини</span><span class="chip chip-green">пояснення до кожного</span></div>'
+    + (best!==null ? '<div class="quiz-best">🏅 Твій рекорд: '+best+' / '+QUESTIONS.length+'</div>' : '')
+    + '<button type="button" class="btn btn-amber" data-act="start">Почати тест '+icon('arrow')+'</button>'
+    + '</div>';
+}
+function quizQuestion(){
+  const q = QUESTIONS[quiz.i];
+  const segs = QUESTIONS.map((_,i)=>'<i class="'+(i<quiz.i?'done':i===quiz.i?'cur':'')+'"></i>').join('');
+  quizBox.innerHTML =
+    '<div class="q-head"><span class="chip chip-violet">'+q.tag+'</span><div class="q-segs">'+segs+'</div><span class="q-count">Питання '+(quiz.i+1)+' / '+QUESTIONS.length+'</span></div>'
+    + '<div class="q-text">'+q.q+'</div>'
+    + '<div class="q-opts">' + quiz.order[quiz.i].map((o,i)=>
+      '<button type="button" class="q-opt" data-act="opt" data-idx="'+i+'" style="--d:'+(i*60)+'ms"><span class="key">'+String.fromCharCode(65+i)+'</span><span>'+o.t+'</span></button>').join('') + '</div>'
+    + '<div class="q-why" id="qWhy"></div>'
+    + '<button type="button" class="btn btn-amber q-next" data-act="next" id="qNext">'+(quiz.i===QUESTIONS.length-1?'Показати результат ✓':'Наступне питання →')+'</button>';
+  quiz.locked = false;
+}
+function quizAnswer(idx){
+  if(quiz.locked) return;
+  quiz.locked = true;
+  const q = QUESTIONS[quiz.i];
+  const opts = quiz.order[quiz.i];
+  const ok = opts[idx].ok;
+  quiz.answers.push(ok);
+  if(ok) quiz.score++;
+  $$('.q-opt').forEach((b,i)=>{
+    b.disabled = true;
+    if(opts[i].ok) b.classList.add('right');
+    else if(i===idx) b.classList.add('wrong');
+  });
+  const why = $('#qWhy');
+  why.className = 'q-why show ' + (ok?'good':'bad');
+  why.innerHTML = (ok?icon('check'):icon('alert')) + '<span><b>'+(ok?'Правильно! ':'Не зовсім. ')+'</b>'+q.why+'</span>';
+  const nx = $('#qNext');
+  nx.classList.add('show');
+  nx.focus();
+}
+function quizEnd(){
+  const total = QUESTIONS.length, s = quiz.score;
+  const best = store.get(bestKey, null);
+  const isRecord = best===null || s>best;
+  if(isRecord) store.set(bestKey, s);
+  let title, msg, col;
+  if(s===total){ title='Бездоганно! 🎓'; msg='Ти знаєш алгоритм назубок. Поділися посібником із друзями та родиною — ці знання рятують життя.'; col='var(--green)'; }
+  else if(s>=6){ title='Добре!'; msg='Ти майже готовий. Переглянь пояснення до помилок і закріпи результат ще одним проходженням.'; col='var(--amber-deep)'; }
+  else if(s>=4){ title='Непогано, але замало'; msg='Половина помилок у реальній ситуації — забагато. Повтори правила та алгоритм і спробуй ще раз.'; col='var(--amber-deep)'; }
+  else { title='Поки що небезпечно мало'; msg='Обов’язково перечитай розділи «Правила» та «Алгоритм дій» — і повернися до тесту. Це варте твоїх 10 хвилин.'; col='var(--red)'; }
+  const C = 2*Math.PI*54;
+  quizBox.innerHTML =
+    '<div class="quiz-end">'
+    + (isRecord && best!==null ? '<div class="new-record">🏅 Новий рекорд!</div>' : (isRecord?'<div class="new-record">🏅 Перший результат збережено</div>':''))
+    + '<div class="score-ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle class="bgc" cx="75" cy="75" r="54" fill="none" stroke-width="13"/><circle class="fgc" id="ringFg" cx="75" cy="75" r="54" fill="none" stroke-width="13" style="stroke:'+col+';stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><div class="val">'+s+'/'+total+'</div></div>'
+    + '<h3>'+title+'</h3><p class="verdict">'+msg+'</p>'
+    + '<div class="q-dots" aria-label="Результати по питаннях">'+quiz.answers.map(a=>'<i class="'+(a?'ok':'no')+'"></i>').join('')+'</div>'
+    + '<div class="row"><button type="button" class="btn btn-amber" data-act="retry">↺ Пройти ще раз</button><a class="btn btn-ghost" href="#rules">Повторити правила</a><a class="btn btn-ghost" href="#algorithm">До алгоритму</a></div>'
+    + '</div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const fg = $('#ringFg');
+    if(fg) fg.style.strokeDashoffset = C * (1 - s/total);
+  }));
+  if(isRecord && best!==null) toast('Новий рекорд: '+s+'/'+total+'!');
+}
+function quizStart(){
+  quiz.i=0; quiz.score=0; quiz.answers=[];
+  quiz.order = QUESTIONS.map(q=>shuffle(q.opts.slice()));
+  quizQuestion();
+}
+quizBox.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]');
+  if(!b) return;
+  const act = b.dataset.act;
+  if(act==='start'||act==='retry') quizStart();
+  else if(act==='opt') quizAnswer(+b.dataset.idx);
+  else if(act==='next'){ quiz.i++; quiz.i<QUESTIONS.length ? quizQuestion() : quizEnd(); }
+});
+
+/* ================= КОПІЮВАННЯ / ДРУК ================= */
+function algoText(){
+  const lines = ['МІННА БЕЗПЕКА — АЛГОРИТМ ДІЙ (за рекомендаціями ДСНС України)','НЕ ПІДХОДЬ! НЕ ЧІПАЙ! НЕ ПАНІКУЙ! ТЕЛЕФОНУЙ 101!',''];
+  STEPS.forEach((s,i)=>lines.push((i+1)+'. '+s.title+'. '+s.text));
+  lines.push('','ЩО СКАЗАТИ ДИСПЕТЧЕРУ:','ЩО — «Я знайшов предмет, схожий на міну/снаряд/гранату».','ДЕ — адреса або орієнтири; координати, якщо є.','КОЛИ — час виявлення; чи є поруч люди.','ХТО — ім’я та номер телефону. Не клади слухавку першим.','','101 — ДСНС · 102 — поліція · 103 — швидка · 112 — єдиний екстрений','Безпечна відстань — не менше 100 м. Телефонуй лише з безпечної відстані.','КЗ СОР «Шосткинський фаховий медичний коледж»');
+  return lines.join('\n');
+}
+$('#copyScript').addEventListener('click', ()=>copyText(algoText(), 'Алгоритм і скрипт дзвінка скопійовано'));
+$('#copyAlgo').addEventListener('click', ()=>copyText(algoText(), 'Пам’ятку скопійовано текстом'));
+$('#printBtn').addEventListener('click', ()=>window.print());
+
+/* ================= НАВІГАЦІЯ / СКРОЛ ================= */
+const nav = $('#nav'), burger = $('#burger'), mMenu = $('#mobileMenu'), mScrim = $('#menuScrim');
+function setMenu(open){
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  mMenu.classList.toggle('open', open);
+  mScrim.classList.toggle('show', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', ()=>setMenu(!mMenu.classList.contains('open')));
+mScrim.addEventListener('click', ()=>setMenu(false));
+$$('#mobileMenu a').forEach(a=>a.addEventListener('click', ()=>setMenu(false)));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && mMenu.classList.contains('open')) setMenu(false); });
+
+const plxEls = $$('[data-plx]');
+let ticking = false;
+function onScroll(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(()=>{
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y>10);
+    $('#toTop').classList.toggle('show', y>600);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $('#pageProgress').style.width = (h>0 ? (y/h*100) : 0) + '%';
+    if(!RM && y < innerHeight*1.4){
+      plxEls.forEach(el=>{ el.style.transform = 'translateY(' + (y * parseFloat(el.dataset.plx)) + 'px)'; });
+    }
+    ticking = false;
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+$('#toTop').addEventListener('click', ()=>window.scrollTo({top:0, behavior: RM?'auto':'smooth'}));
+
+const spyLinks = $$('.nav-link');
+if('IntersectionObserver' in window){
+  const spy = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        spyLinks.forEach(l=>l.classList.toggle('active', l.dataset.sec===en.target.id));
+      }
+    });
+  }, {rootMargin:'-40% 0px -55% 0px', threshold:0});
+  $$('[data-spy]').forEach(s=>spy.observe(s));
 }
 
-// Init
-filterCards('all', document.querySelector('.tab-btn.active'));
+const revEls = $$('[data-rev]');
+if('IntersectionObserver' in window && !RM){
+  const ro = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('vis'); ro.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+  revEls.forEach(el=>ro.observe(el));
+} else revEls.forEach(el=>el.classList.add('vis'));
+
+function animateCount(el){
+  const target = parseInt(el.dataset.count, 10);
+  if(RM){ el.textContent = target; return; }
+  const t0 = performance.now(), dur = 1300;
+  function frame(t){
+    const p = Math.min(1, (t-t0)/dur);
+    const e = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(target * e);
+    if(p<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+const counters = $$('[data-count]');
+if('IntersectionObserver' in window){
+  const co = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ animateCount(en.target); co.unobserve(en.target); } });
+  }, {threshold:.5});
+  counters.forEach(c=>co.observe(c));
+} else counters.forEach(c=>c.textContent=c.dataset.count);
+
+/* ================= СТАРТ ================= */
+renderTypes();
 renderRules();
-renderQuiz();
-renderField();
+renderStep(false);
+quizIntro();
 </script>
+<style>
+/* назва картки каталогу (block-елемент усередині button) */
+.tcard .tt{display:block;font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.2;margin-bottom:6px}
+/* текст міфу/факту */
+.myth-face .mt{display:block;font-size:14.5px;font-weight:600;line-height:1.5}
+.myth-front .mt{color:#7C2440}
+.myth-back .mt{color:#1E4D28}
+</style>
 </body>
 </html>
